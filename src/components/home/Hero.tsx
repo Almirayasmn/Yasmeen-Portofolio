@@ -6,103 +6,87 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="w-full bg-white pt-28 pb-20 sm:pt-36 sm:pb-28"
+      className="w-full pt-24 pb-16 sm:pt-32 sm:pb-20 border-b border-pink-100"
+      style={{
+        background:
+          "linear-gradient(135deg, #ffffff 0%, #fff9fb 55%, #fdf2f8 100%)",
+      }}
     >
-      <div className="max-w-5xl mx-auto px-6 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
-          {/* LEFT: EDITORIAL INTRO */}
-          <div className="lg:col-span-7">
-            {/* STATUS & LOCATION */}
-            <div className="flex flex-wrap items-center gap-3 mb-7">
-              <span className="inline-flex items-center gap-2 rounded-full bg-indigo-50 border border-indigo-100 px-3 py-1 text-xs font-medium text-indigo-700">
+      <div className="w-full px-6 sm:px-10 lg:px-14">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-10 lg:gap-16">
+          {/* LEFT: CONCISE INTRO */}
+          <div className="max-w-3xl">
+            {/* STATUS + LOCATION */}
+            <div className="flex flex-wrap items-center gap-3 mb-6">
+              <span className="inline-flex items-center gap-2 rounded-full bg-pink-50 border border-pink-200/80 px-3.5 py-1 text-xs font-medium text-pink-700">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                <span>Open to UI/UX, Product &amp; Frontend Roles</span>
+                <span>Open to UI/UX, Product &amp; Frontend</span>
               </span>
-
               <span className="inline-flex items-center gap-1.5 text-xs text-zinc-500">
-                <MapPin className="h-3.5 w-3.5 text-zinc-400" />
+                <MapPin className="h-3.5 w-3.5 text-pink-400" />
                 <span>Jakarta, ID</span>
                 <span className="text-zinc-300">·</span>
                 <JakartaClock />
               </span>
             </div>
 
-            {/* HEADLINE */}
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-[-0.035em] text-zinc-950 leading-[1.08]">
-              Yasmeen Almira.
-              <span className="block mt-2 text-zinc-400 font-semibold">
-                Designing clear products &amp;{" "}
-                <span className="text-indigo-600">responsive interfaces.</span>
-              </span>
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.035em] text-zinc-950 leading-[1.06]">
+              Yasmeen Almira{" "}
+              <span className="text-pink-500">.</span>
             </h1>
 
-            {/* SUMMARY */}
-            <p className="mt-6 text-base sm:text-[17px] leading-[1.7] text-zinc-600 max-w-xl">
-              Informatics Engineering student focusing on UI/UX design, product requirements, and frontend development. Recently led a cross-border China–Indonesia team at{" "}
-              <span className="text-zinc-900 font-medium">Houpu International</span>{" "}
+            <p className="mt-3 font-display text-lg sm:text-2xl text-zinc-500 font-medium">
+              UI/UX Designer · Product Requirements · Frontend Developer
+            </p>
+
+            <p className="mt-5 text-sm sm:text-base leading-relaxed text-zinc-600 max-w-2xl">
+              Informatics Engineering student at Politeknik Negeri Jakarta. Recently led a cross-border team at{" "}
+              <a
+                href="#experience"
+                className="text-pink-600 font-medium underline decoration-pink-200 underline-offset-4 hover:decoration-pink-500 transition-colors"
+              >
+                Houpu International (China)
+              </a>{" "}
               building a bilingual (EN/ID) career platform with Figma, React, Next.js, and TypeScript.
             </p>
 
-            {/* ACTIONS */}
-            <div className="mt-9 flex flex-wrap items-center gap-3">
+            {/* COMPACT CONNECTED ACTIONS */}
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 rounded-full bg-zinc-950 text-white px-6 py-3 text-sm font-medium transition-colors duration-150 hover:bg-indigo-600"
+                className="inline-flex items-center gap-2 rounded-full bg-zinc-950 text-white px-5 py-2.5 text-xs sm:text-sm font-medium transition-colors duration-150 hover:bg-pink-600"
               >
-                <span>View Selected Work</span>
+                <span>Explore Projects</span>
                 <ArrowDown className="h-4 w-4" />
               </a>
 
               <a
-                href="#contact"
-                className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white text-zinc-900 px-6 py-3 text-sm font-medium transition-colors duration-150 hover:border-zinc-400 hover:bg-zinc-50"
+                href="#experience"
+                className="inline-flex items-center gap-2 rounded-full bg-white border border-pink-200 text-zinc-800 px-5 py-2.5 text-xs sm:text-sm font-medium transition-colors duration-150 hover:border-pink-400 hover:text-pink-700"
               >
-                <span>Get in Touch</span>
-                <ArrowUpRight className="h-4 w-4 text-zinc-500" />
+                <span>Experience Timeline</span>
+                <ArrowUpRight className="h-4 w-4 text-pink-500" />
               </a>
-            </div>
 
-            {/* QUICK FACTS */}
-            <div className="mt-12 pt-8 border-t border-zinc-200/80 grid grid-cols-1 sm:grid-cols-3 gap-5">
-              <div>
-                <p className="font-mono-code text-[11px] uppercase tracking-wider text-zinc-400">
-                  Latest Role
-                </p>
-                <p className="mt-1 text-sm font-semibold text-zinc-900">
-                  Houpu International
-                </p>
-                <p className="text-xs text-zinc-500">Team Lead &amp; Product Intern</p>
-              </div>
-              <div>
-                <p className="font-mono-code text-[11px] uppercase tracking-wider text-zinc-400">
-                  Education
-                </p>
-                <p className="mt-1 text-sm font-semibold text-zinc-900">
-                  Politeknik Negeri Jakarta
-                </p>
-                <p className="text-xs text-zinc-500">D4 Informatics · Exp. 2027</p>
-              </div>
-              <div>
-                <p className="font-mono-code text-[11px] uppercase tracking-wider text-zinc-400">
-                  Certification
-                </p>
-                <p className="mt-1 text-sm font-semibold text-zinc-900">
-                  BNSP Certified
-                </p>
-                <p className="text-xs text-zinc-500">Junior Web Developer</p>
-              </div>
+              <a
+                href="#about"
+                className="inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs sm:text-sm font-medium text-zinc-600 hover:text-pink-600 transition-colors"
+              >
+                <span>Skills &amp; Bio</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
             </div>
           </div>
 
-          {/* RIGHT: CLEAN PORTRAIT */}
-          <div className="lg:col-span-5 flex justify-start lg:justify-end">
-            <div className="relative w-full max-w-[340px] aspect-[4/5] rounded-3xl overflow-hidden bg-zinc-100 border border-zinc-200/80 shadow-[0_24px_60px_-24px_rgba(9,9,11,0.14)]">
+          {/* RIGHT: NEAT COMPACT PORTRAIT (NOT OVERSIZED) */}
+          <div className="shrink-0 flex items-center lg:justify-end">
+            <div className="relative w-[195px] sm:w-[225px] lg:w-[245px] aspect-[4/5] rounded-2xl overflow-hidden bg-pink-50 border border-pink-200/70 shadow-[0_16px_40px_-20px_rgba(236,72,153,0.28)]">
               <Image
                 src="/images/profile/yasmeen_portrait.jpg"
-                alt="Yasmeen Almira — UI/UX Designer, Product Requirements & Frontend Developer"
+                alt="Yasmeen Almira"
                 fill
                 priority
-                sizes="(max-width: 1024px) 90vw, 340px"
+                sizes="(max-width: 640px) 195px, 245px"
                 className="object-cover object-top"
               />
             </div>

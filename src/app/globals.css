@@ -14,14 +14,14 @@ html {
 body {
   margin: 0;
   background-color: #ffffff;
-  color: #09090b;
+  color: #18181b;
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: #4f46e5;
+  background: #ec4899;
   color: #ffffff;
 }
 
@@ -33,7 +33,26 @@ body {
   font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
+/* Lightweight GPU-only panel transition — silky smooth, zero lag */
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-panel-in {
+  animation: panelIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .animate-panel-in {
+    animation: none;
+  }
   html {
     scroll-behavior: auto;
   }
@@ -44,16 +63,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #fafafa;
+  background: #fff9fb;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d4d4d8;
+  background: #f9a8d4;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #4f46e5;
+  background: #ec4899;
 }
 
 a {

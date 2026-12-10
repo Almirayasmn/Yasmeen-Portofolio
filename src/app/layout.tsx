@@ -56,7 +56,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body
-        className="antialiased bg-white text-zinc-950 font-sans relative overflow-x-hidden selection:bg-indigo-600 selection:text-white"
+        className="antialiased bg-white text-zinc-900 font-sans relative overflow-x-hidden selection:bg-pink-500 selection:text-white"
         suppressHydrationWarning
       >
         {children}

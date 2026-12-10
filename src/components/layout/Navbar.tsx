@@ -4,11 +4,9 @@ import { useState, useEffect } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 
 const navLinks = [
-  { name: "About", href: "#about" },
   { name: "Experience", href: "#experience" },
   { name: "Work", href: "#projects" },
-  { name: "Expertise", href: "#what-i-do" },
-  { name: "Skills", href: "#stack" },
+  { name: "Profile & Skills", href: "#about" },
   { name: "Contact", href: "#contact" },
 ];
 
@@ -41,29 +39,29 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 border-b border-zinc-200/80">
-        <nav className="max-w-5xl mx-auto px-6 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <header className="fixed top-0 left-0 right-0 z-50 w-full bg-white/95 border-b border-pink-100">
+        <nav className="w-full px-6 sm:px-10 lg:px-14 h-16 flex items-center justify-between gap-4">
           {/* BRAND */}
           <a
             href="#top"
             className="flex items-center gap-2.5 font-display text-base font-bold tracking-tight text-zinc-950"
           >
-            <span className="h-2 w-2 rounded-full bg-indigo-600" />
+            <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-tr from-pink-500 to-rose-400" />
             <span>Yasmeen Almira</span>
           </a>
 
           {/* DESKTOP LINKS */}
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden md:flex items-center gap-1.5">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.slice(1);
               return (
                 <a
                   key={link.name}
                   href={link.href}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors duration-150 ${
+                  className={`px-4 py-1.5 rounded-full text-xs font-medium transition-colors duration-150 ${
                     isActive
-                      ? "bg-indigo-50 text-indigo-700"
-                      : "text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100/80"
+                      ? "bg-pink-50 text-pink-600"
+                      : "text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100/70"
                   }`}
                 >
                   {link.name}
@@ -76,20 +74,20 @@ export default function Navbar() {
           <div className="flex items-center gap-2">
             <a
               href="#contact"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-zinc-950 text-white px-4 py-2 text-xs font-medium transition-colors duration-150 hover:bg-indigo-600"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-zinc-950 text-white px-4 py-2 text-xs font-medium transition-colors duration-150 hover:bg-pink-600"
             >
-              <span>Get in Touch</span>
+              <span>Let&apos;s Talk</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
 
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="md:hidden p-2 rounded-lg text-zinc-700 hover:bg-zinc-100 transition-colors"
+              className="md:hidden p-2 rounded-lg text-zinc-700 hover:bg-pink-50 transition-colors"
               aria-label="Toggle Navigation Menu"
             >
               {mobileMenuOpen ? (
-                <X className="h-5 w-5" />
+                <X className="h-5 w-5 text-pink-600" />
               ) : (
                 <Menu className="h-5 w-5" />
               )}
@@ -100,25 +98,25 @@ export default function Navbar() {
 
       {/* MOBILE MENU */}
       {mobileMenuOpen && (
-        <div className="fixed inset-x-0 top-16 z-40 bg-white border-b border-zinc-200 shadow-sm md:hidden">
-          <div className="max-w-5xl mx-auto px-6 py-4 flex flex-col gap-1">
+        <div className="fixed inset-x-0 top-16 z-40 w-full bg-white border-b border-pink-100 shadow-sm md:hidden animate-panel-in">
+          <div className="px-6 py-4 flex flex-col gap-1">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950 transition-colors flex items-center justify-between"
+                className="px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-700 hover:bg-pink-50 hover:text-pink-600 transition-colors flex items-center justify-between"
               >
                 <span>{link.name}</span>
-                <ArrowUpRight className="h-4 w-4 text-zinc-400" />
+                <ArrowUpRight className="h-4 w-4 text-pink-400" />
               </a>
             ))}
             <a
               href="#contact"
               onClick={() => setMobileMenuOpen(false)}
-              className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-full bg-zinc-950 text-white py-3 text-sm font-medium hover:bg-indigo-600 transition-colors"
+              className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-full bg-pink-600 text-white py-3 text-sm font-medium hover:bg-pink-700 transition-colors"
             >
-              <span>Get in Touch</span>
+              <span>Let&apos;s Talk</span>
               <ArrowUpRight className="h-4 w-4" />
             </a>
           </div>

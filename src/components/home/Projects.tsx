@@ -2,75 +2,91 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, ExternalLink, Github, Terminal, Cpu, Radio, Eye, X } from "lucide-react";
+import {
+  ExternalLink,
+  Github,
+  Eye,
+  X,
+  ArrowRight,
+  Globe,
+  Layers,
+  MapPin,
+  CheckCircle2,
+} from "lucide-react";
 
-type ProjectCategory = "All" | "Fullstack & AI" | "UI/UX & Product";
+type ProjectCategory = "All" | "Product & Systems" | "UI/UX Design" | "Frontend Dev";
 
 type Project = {
   id: string;
-  sysId: string;
   number: string;
+  featured?: boolean;
   title: string;
-  category: ProjectCategory;
+  role: string;
+  categories: Exclude<ProjectCategory, "All">[];
   categoryLabel: string;
   year: string;
-  tagline: string;
-  description: string;
+  summary: string;
+  deliverables?: string[];
   highlights: string[];
   tags: string[];
   images: string[];
+  fallbackType?: "employment-star" | "sportmate";
   liveUrl?: string;
   githubUrl?: string;
-  telemetry: { label: string; value: string }[];
+  metrics: { label: string; value: string }[];
 };
 
 const projectData: Project[] = [
   {
-    id: "kira",
-    sysId: "SYS-KIRA-01",
+    id: "employment-star",
     number: "01",
-    title: "KIRA",
-    category: "Fullstack & AI",
-    categoryLabel: "Predictive Maintenance & IoT Asset Hub",
-    year: "2025 — 2026",
-    tagline: "Intelligent asset management combining IoT telemetry & LSTM neural network RUL forecasting.",
-    description:
-      "A high-performance enterprise asset intelligence system engineered to forecast Remaining Useful Life (RUL) through time-series LSTM neural networks. Features live sensor telemetry streams, automated threshold alerts, preventive maintenance scheduling, and end-to-end technician dispatch pipelines.",
-    highlights: [
-      "Deep Learning (LSTM) model integration for Remaining Useful Life (RUL) regression",
-      "Real-time IoT sensor telemetry stream dashboard with instant anomaly alarms",
-      "Automated preventative maintenance work-order generation & technician assignment",
-      "Architected with Next.js App Router, Prisma ORM, and PostgreSQL database",
+    featured: true,
+    title: "Employment Star International — Bilingual Job-Seeker Platform",
+    role: "Team Lead & Product Requirements Intern",
+    categories: ["Product & Systems", "UI/UX Design", "Frontend Dev"],
+    categoryLabel: "International Internship · Houpu International (Nanning, China)",
+    year: "Nov 2026 — Jan 2027",
+    summary:
+      "A bilingual (English & Indonesian) career and recruitment web platform developed during an international internship at Houpu International (Nanning, China). Designed end-to-end user flows, field-level data rules, acceptance criteria, and frontend interfaces across job discovery, an 11-section CV builder, rule-based application validation, interview sharing, and career classes.",
+    deliverables: [
+      "4 Core Modules",
+      "5 E2E User Scenarios",
+      "11-Section Resume Builder",
+      "200+ Bilingual UI Glossary Terms",
+      "Rule-Based Validation (70% CV Threshold)",
     ],
-    tags: ["Next.js", "React", "Prisma ORM", "PostgreSQL", "LSTM Machine Learning", "Tailwind CSS", "IoT Telemetry"],
-    images: ["/images/profile/KIRA.png", "/images/profile/KIRA2.png"],
-    liveUrl: "#",
-    githubUrl: "https://github.com/Almirayasmn",
-    telemetry: [
-      { label: "ENGINE", value: "LSTM Neural Net" },
-      { label: "DATABASE", value: "PostgreSQL / Prisma" },
-      { label: "STATUS", value: "DEPLOYED / ACTIVE" },
+    highlights: [
+      "Led Team 3 (3-person cross-border team) across an 8-week schedule for the bilingual (EN/ID) Job-Seeker Edition",
+      "Authored 2 user personas, 5 end-to-end user scenarios, and user flows across Job Search, 11-Section Resume Builder, Job Applications, and Career Classes",
+      "Defined field-level specifications, rule-based validation logic (including a 70% CV completeness threshold), acceptance criteria, and a 200+ term bilingual UI glossary",
+      "Collaborated on frontend UI implementation, dataset synchronization, and pre-deployment QA verification",
+    ],
+    tags: ["Product Requirements", "System Analysis", "UI/UX & Frontend", "QA Validation"],
+    // Drop a screenshot at public/images/projects/employment-star.png and add "/images/projects/employment-star.png" below
+    images: [],
+    fallbackType: "employment-star",
+    metrics: [
+      { label: "Core Scope", value: "4 Modules · 5 Scenarios" },
+      { label: "CV Builder", value: "11 Sections · 70% Rule" },
+      { label: "Bilingual UI", value: "200+ EN/ID Glossary" },
     ],
   },
   {
     id: "gagasan",
-    sysId: "SYS-GAGASAN-02",
     number: "02",
     title: "GAGASAN",
-    category: "UI/UX & Product",
-    categoryLabel: "Campus Digital Innovation & Research Portal",
+    role: "UI/UX Designer",
+    categories: ["UI/UX Design"],
+    categoryLabel: "Digital Product Repository & Innovation Platform · PNJ",
     year: "2025",
-    tagline: "High-impact academic innovation portal connecting student research, ideas, and faculty mentors.",
-    description:
-      "A scalable digital innovation portal created for the Informatics Engineering department. Synthesizes deep user empathy, modern Figma design systems, accessible design tokens, and responsive frontend implementation to streamline student research submissions and multi-stage faculty evaluation.",
+    summary:
+      "Designed user interfaces and user experiences for Politeknik Negeri Jakarta's digital product repository and innovation platform — connecting student-developed applications and information systems with industry partners and government stakeholders.",
     highlights: [
-      "Comprehensive Figma design system with reusable atomic components & design tokens",
-      "Multi-stage student proposal submission and asynchronous faculty evaluation workflow",
-      "Live production deployment serving the Informatics Engineering department",
-      "Accessibility-tested responsive UI components optimized for desktop & mobile devices",
+      "Designed user interfaces and user experiences for a digital repository connecting student-developed applications and information systems with industry and government stakeholders",
+      "Developed user flows, wireframes, and interface designs to improve platform accessibility and usability",
+      "Collaborated closely with the Project Leader and Fullstack Developers from design exploration through live deployment",
     ],
-    tags: ["UI/UX Design", "Figma Design System", "Design Tokens", "Web Platform", "Informatics Engineering"],
+    tags: ["UI/UX Designer", "Figma", "User Flows", "Wireframing", "Accessibility"],
     images: [
       "/images/projects/gagasan-1.png",
       "/images/projects/gagasan-2.png",
@@ -79,88 +95,119 @@ const projectData: Project[] = [
     ],
     liveUrl: "https://gagasan.tik.pnj.ac.id/",
     githubUrl: "https://github.com/Almirayasmn",
-    telemetry: [
-      { label: "METHOD", value: "Atomic Design Tokens" },
-      { label: "ROLE", value: "UI/UX Lead & Frontend" },
-      { label: "AUDIENCE", value: "Department-Wide" },
+    metrics: [
+      { label: "Role", value: "UI/UX Designer" },
+      { label: "Institution", value: "Politeknik Negeri Jakarta" },
+      { label: "Focus", value: "Flows, Wireframes & UI" },
+    ],
+  },
+  {
+    id: "sportmate",
+    number: "03",
+    title: "SportMate",
+    role: "Frontend / UI Developer",
+    categories: ["UI/UX Design", "Frontend Dev"],
+    categoryLabel: "Sports Venue Booking Platform",
+    year: "2025",
+    summary:
+      "Designed and developed responsive user-facing interfaces and end-to-end user flows for sports venue discovery, schedule availability browsing, and seamless court booking across the software development lifecycle.",
+    highlights: [
+      "Designed and developed responsive user-facing interfaces and end-to-end user flows for sports venue discovery and booking",
+      "Applied responsive UI/UX principles to improve clarity, booking flow usability, and cross-device consistency",
+      "Collaborated with cross-functional team members across the full software development lifecycle",
+    ],
+    tags: ["Frontend / UI Developer", "Responsive UI/UX", "User Flows", "React", "Tailwind CSS"],
+    images: [],
+    fallbackType: "sportmate",
+    githubUrl: "https://github.com/Almirayasmn",
+    metrics: [
+      { label: "Role", value: "Frontend / UI Developer" },
+      { label: "Core Flow", value: "Venue Discovery & Booking" },
+      { label: "Approach", value: "Responsive UI/UX" },
+    ],
+  },
+  {
+    id: "kira",
+    number: "04",
+    title: "KIRA",
+    role: "Frontend Developer",
+    categories: ["Frontend Dev"],
+    categoryLabel: "Asset Management & Predictive Maintenance System",
+    year: "2025 — 2026",
+    summary:
+      "Designed and built operational dashboard interfaces for asset management, maintenance tracking, and Remaining Useful Life (RUL) predictive maintenance using React, Next.js, TypeScript, and Tailwind CSS.",
+    highlights: [
+      "Designed and built dashboard interfaces for asset management, maintenance tracking, and Remaining Useful Life (RUL) predictive maintenance using React, Next.js, TypeScript, and Tailwind CSS",
+      "Visualized telemetry metrics, asset health status, and RUL degradation curves for clear operational monitoring",
+      "Collaborated with team members to integrate frontend interfaces seamlessly with backend services and databases",
+    ],
+    tags: ["Frontend Developer", "React", "Next.js", "TypeScript", "Tailwind CSS", "RUL Prediction"],
+    images: ["/images/profile/KIRA.png", "/images/profile/KIRA2.png"],
+    githubUrl: "https://github.com/syhenn1/kira-rul-system",
+    metrics: [
+      { label: "Role", value: "Frontend Developer" },
+      { label: "Stack", value: "React · Next.js · TS" },
+      { label: "Domain", value: "Asset & RUL Prediction" },
     ],
   },
 ];
 
-const categories: ProjectCategory[] = ["All", "Fullstack & AI", "UI/UX & Product"];
+const categories: ProjectCategory[] = [
+  "All",
+  "Product & Systems",
+  "UI/UX Design",
+  "Frontend Dev",
+];
 
 export default function Projects() {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const [activeSlideByProject, setActiveSlideByProject] = useState<Record<string, number>>({});
 
   const filteredProjects =
     activeCategory === "All"
       ? projectData
-      : projectData.filter((p) => p.category === activeCategory);
+      : projectData.filter((p) => p.categories.includes(activeCategory));
 
   return (
     <section
       id="projects"
-      className="relative py-20 sm:py-28 md:py-36 text-white overflow-hidden"
+      className="w-full bg-[#1e110e] text-white border-b border-white/10"
     >
-      <div className="relative z-10 mx-auto max-w-[1500px] px-4 sm:px-8 md:px-12">
-        
-        {/* SECTION HUD HEADER */}
-        <div className="mb-10 sm:mb-16 flex flex-wrap items-center justify-between gap-3 sm:gap-4 border-b border-white/15 pb-4 sm:pb-6">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="flex items-center gap-2.5 sm:gap-3 font-mono-code text-[11px] sm:text-xs font-bold uppercase tracking-widest text-[#fda4af]"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#fb7185] opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#fb7185]"></span>
-            </span>
-            <span>// 04_SELECTED_PROJECTS</span>
-          </motion.div>
+      {/* SECTION BAR */}
+      <div className="w-full flex flex-wrap items-center justify-between gap-3 px-5 sm:px-8 lg:px-14 py-4 border-b border-white/10 text-xs">
+        <span className="font-mono-code font-semibold uppercase tracking-widest text-[#fda4af]">
+          04 — Selected Work &amp; Case Studies
+        </span>
+        <span className="text-white/50">
+          Showing {filteredProjects.length} of {projectData.length} projects
+        </span>
+      </div>
 
-          <div className="flex items-center gap-3 font-mono-code text-[11px] sm:text-xs text-white/70 font-semibold">
-            <span className="flex items-center gap-1.5">
-              <Terminal className="h-3.5 w-3.5 text-[#fb7185]" />
-              <span>{activeCategory.toUpperCase()}</span>
-            </span>
-            <span className="hidden sm:inline text-white/20">|</span>
-            <span className="hidden sm:inline">{projectData.length} MODULES</span>
-          </div>
+      {/* HEADER + FLUSH FILTER BAR */}
+      <div className="w-full grid grid-cols-1 lg:grid-cols-12 border-b border-white/10 lg:divide-x divide-white/10">
+        <div className="lg:col-span-7 px-5 sm:px-8 lg:px-14 py-14 sm:py-20">
+          <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.5rem] font-bold leading-[1.06] tracking-[-0.03em] text-white">
+            Product specifications,{" "}
+            <span className="text-[#fda4af] italic">UI/UX &amp; builds.</span>
+          </h2>
         </div>
 
-        {/* SECTION TITLE & TABS */}
-        <div className="grid gap-6 sm:gap-8 lg:grid-cols-[1fr_auto] lg:items-end mb-12 sm:mb-16">
-          <div>
-            <motion.h2
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="font-display text-3xl sm:text-5xl lg:text-7xl font-bold tracking-tight text-white leading-[1.05]"
-            >
-              Architected systems &{" "}
-              <span className="text-[#fda4af] italic">
-                production builds.
-              </span>
-            </motion.h2>
-            <p className="mt-3 sm:mt-4 text-xs sm:text-base text-white/85 max-w-2xl leading-relaxed font-normal">
-              From IoT machine-learning predictive pipelines to deployed university innovation platforms — engineered with precision, high performance, and meticulous user experience.
-            </p>
-          </div>
+        <div className="lg:col-span-5 flex flex-col justify-between border-t lg:border-t-0 border-white/10">
+          <p className="px-5 sm:px-8 lg:px-12 py-8 sm:py-12 text-sm sm:text-base text-white/70 leading-relaxed">
+            From a cross-border bilingual career platform in China to campus innovation repositories, booking flows, and predictive maintenance dashboards.
+          </p>
 
-          {/* FILTER TABS */}
-          <div className="flex flex-wrap gap-1.5 p-1 rounded-2xl bg-black/25 border border-white/20 backdrop-blur-xl self-start lg:self-end">
+          <div className="grid grid-cols-2 sm:grid-cols-4 border-t border-white/10 divide-x divide-y sm:divide-y-0 divide-white/10">
             {categories.map((cat) => (
               <button
                 key={cat}
+                type="button"
                 onClick={() => setActiveCategory(cat)}
-                className={`font-mono-code text-[11px] sm:text-xs uppercase tracking-wider px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl transition-all duration-300 font-bold ${
+                className={`py-3.5 px-2.5 text-[11px] font-medium transition-colors cursor-pointer ${
                   activeCategory === cat
-                    ? "bg-[#fda4af] text-[#25120f] shadow-md font-extrabold"
-                    : "text-white/75 hover:text-white hover:bg-white/10"
+                    ? "bg-[#fb7185] text-[#1e110e] font-semibold"
+                    : "text-white/70 hover:bg-white/5 hover:text-white"
                 }`}
               >
                 {cat}
@@ -168,206 +215,311 @@ export default function Projects() {
             ))}
           </div>
         </div>
-
-        {/* PROJECTS SHOWCASE CARDS */}
-        <div className="space-y-12 sm:space-y-16 lg:space-y-24">
-          <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project, index) => (
-              <motion.article
-                key={project.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.7, delay: index * 0.1 }}
-                className="group relative rounded-3xl bg-black/25 border border-white/20 backdrop-blur-2xl p-4 sm:p-8 lg:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.35)] hover:border-[#fb7185]/60 hover:bg-black/35 transition-all duration-500 overflow-hidden"
-              >
-                {/* CORNER ACCENT BRACKETS */}
-                <div className="pointer-events-none absolute top-0 left-0 w-6 sm:w-8 h-6 sm:h-8 border-t-2 border-l-2 border-[#fb7185]/50 rounded-tl-3xl" />
-                <div className="pointer-events-none absolute top-0 right-0 w-6 sm:w-8 h-6 sm:h-8 border-t-2 border-r-2 border-[#fda4af]/50 rounded-tr-3xl" />
-                <div className="pointer-events-none absolute bottom-0 left-0 w-6 sm:w-8 h-6 sm:h-8 border-b-2 border-l-2 border-[#fda4af]/50 rounded-bl-3xl" />
-                <div className="pointer-events-none absolute bottom-0 right-0 w-6 sm:w-8 h-6 sm:h-8 border-b-2 border-r-2 border-[#fb7185]/50 rounded-br-3xl" />
-
-                {/* PROJECT TOP TELEMETRY BAR */}
-                <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-4 sm:pb-6 mb-6 sm:mb-8 font-mono-code text-xs">
-                  <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                    <span className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-md bg-[#fb7185]/20 border border-[#fb7185]/30 text-[#fda4af] font-bold tracking-wider text-[11px] sm:text-xs">
-                      <Cpu className="h-3.5 w-3.5" />
-                      <span>{project.sysId}</span>
-                    </span>
-                    <span className="px-2.5 sm:px-3 py-1 rounded-md bg-white/10 border border-white/15 text-white uppercase text-[10px] sm:text-[11px] font-bold tracking-wider">
-                      {project.categoryLabel}
-                    </span>
-                  </div>
-
-                  <span className="text-white/70 font-semibold text-[11px] sm:text-xs">
-                    TIMELINE: <strong className="text-white">{project.year}</strong>
-                  </span>
-                </div>
-
-                {/* PROJECT CONTENT GRID */}
-                <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[1.1fr_1.2fr] gap-8 lg:gap-14 items-center">
-                  
-                  {/* SPECS & HIGHLIGHTS */}
-                  <div>
-                    <h3 className="font-display text-2xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-[1.05]">
-                      {project.title}
-                    </h3>
-                    
-                    <p className="mt-2 font-mono-code text-xs sm:text-sm font-bold text-[#fda4af] tracking-wide">
-                      {project.tagline}
-                    </p>
-
-                    <p className="mt-3.5 sm:mt-5 text-xs sm:text-sm text-white/85 leading-relaxed font-normal">
-                      {project.description}
-                    </p>
-
-                    {/* TELEMETRY METRICS TABLE (2-Col on mobile, 3-Col on sm+) */}
-                    <div className="mt-5 sm:mt-6 grid grid-cols-2 sm:grid-cols-3 gap-2 p-2.5 sm:p-3 rounded-2xl bg-black/20 border border-white/10 font-mono-code text-[11px]">
-                      {project.telemetry.map((item) => (
-                        <div key={item.label} className="p-2 sm:p-2.5 rounded-xl bg-white/5 border border-white/10">
-                          <span className="block text-white/60 text-[10px] font-bold tracking-wider">{item.label}</span>
-                          <span className="font-bold text-white mt-0.5 block truncate text-[11px] sm:text-xs">{item.value}</span>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* HIGHLIGHTS */}
-                    <div className="mt-5 sm:mt-6 space-y-2">
-                      <p className="font-mono-code text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-[#fda4af]">
-                        // Key Engineering Milestones
-                      </p>
-                      {project.highlights.map((item) => (
-                        <div key={item} className="flex items-start gap-2 text-xs sm:text-sm text-white/90 font-normal">
-                          <span className="h-1.5 w-1.5 rounded-full bg-[#fb7185] mt-1.5 shrink-0 shadow-[0_0_6px_rgba(251,113,133,0.8)]" />
-                          <span className="leading-relaxed">{item}</span>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* TECH STACK TAGS */}
-                    <div className="mt-6 sm:mt-8 flex flex-wrap gap-1.5 sm:gap-2">
-                      {project.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="font-mono-code rounded-xl bg-white/10 border border-white/15 px-2.5 sm:px-3 py-1 text-[10px] sm:text-[11px] text-white font-semibold hover:border-[#fb7185]/50 transition-colors"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-
-                    {/* ACTION LINKS */}
-                    <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-5 sm:pt-6 border-t border-white/15 font-mono-code text-xs">
-                      {project.liveUrl && project.liveUrl !== "#" && (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#fb7185] to-[#f43f5e] px-5 py-3 font-extrabold uppercase tracking-wider text-[#25120f] transition-all hover:shadow-[0_0_25px_rgba(251,113,133,0.6)] hover:scale-[1.02] text-center"
-                        >
-                          <span>Live Demo Portal</span>
-                          <ExternalLink className="h-3.5 w-3.5" />
-                        </a>
-                      )}
-
-                      {project.githubUrl && (
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/15 px-5 py-3 font-bold uppercase tracking-wider text-white transition-all hover:bg-white hover:text-[#25120f] text-center"
-                        >
-                          <Github className="h-4 w-4" />
-                          <span>Code Repository</span>
-                        </a>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* SCREENSHOT VIEWER */}
-                  <div className="relative mt-2 lg:mt-0">
-                    <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-black/40 border border-white/20 p-2 sm:p-2.5 shadow-2xl">
-                      {/* VIEWPORT HUD OVERLAY */}
-                      <div className="absolute top-3 left-3 sm:top-4 sm:left-4 z-20 flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-black/80 border border-white/20 font-mono-code text-[9px] sm:text-[10px] font-bold text-white backdrop-blur-md shadow-xs">
-                        <Radio className="h-2.5 w-2.5 sm:h-3 sm:w-3 animate-pulse text-[#fb7185]" />
-                        <span>LIVE_PREVIEW</span>
-                      </div>
-
-                      {/* PRIMARY IMAGE */}
-                      <motion.div
-                        whileHover={{ scale: 1.02 }}
-                        transition={{ duration: 0.3 }}
-                        className="relative h-full w-full overflow-hidden rounded-xl cursor-pointer group/img"
-                        onClick={() => setSelectedImage(project.images[0])}
-                      >
-                        <Image
-                          src={project.images[0]}
-                          alt={`${project.title} Interface Preview`}
-                          fill
-                          className="object-cover transition-transform duration-500 group-hover/img:scale-105"
-                        />
-                        <div className="absolute inset-0 bg-black/20 group-hover/img:bg-transparent transition-colors flex items-center justify-center opacity-0 group-hover/img:opacity-100">
-                          <div className="p-2.5 sm:p-3 rounded-full bg-black/80 border border-[#fb7185] text-[#fb7185] shadow-lg">
-                            <Eye className="h-4 sm:h-5 w-4 sm:w-5" />
-                          </div>
-                        </div>
-                      </motion.div>
-
-                      {/* SECONDARY FLOATING PREVIEW (hidden on xs, shown on sm+) */}
-                      {project.images[1] && (
-                        <motion.div
-                          whileHover={{ scale: 1.05 }}
-                          transition={{ duration: 0.3 }}
-                          className="hidden sm:block absolute -bottom-2 -right-2 md:-bottom-4 md:-right-4 w-[50%] aspect-[16/10] overflow-hidden rounded-xl border-2 sm:border-4 border-white/90 bg-[#25120f] shadow-2xl cursor-pointer group/img2"
-                          onClick={() => setSelectedImage(project.images[1])}
-                        >
-                          <Image
-                            src={project.images[1]}
-                            alt={`${project.title} Secondary Screen`}
-                            fill
-                            className="object-cover transition-transform duration-500 group-hover/img2:scale-105"
-                          />
-                        </motion.div>
-                      )}
-                    </div>
-                  </div>
-
-                </div>
-              </motion.article>
-            ))}
-          </AnimatePresence>
-        </div>
-
       </div>
 
-      {/* FULLSCREEN IMAGE MODAL VIEWER */}
-      <AnimatePresence>
-        {selectedImage && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedImage(null)}
-            className="fixed inset-0 z-50 bg-black/90 backdrop-blur-2xl p-3 sm:p-8 flex items-center justify-center cursor-zoom-out"
-          >
-            <button
-              onClick={() => setSelectedImage(null)}
-              className="absolute top-4 right-4 p-2 rounded-full bg-white/10 text-white hover:bg-white/20 z-50"
-              aria-label="Close Preview"
+      {/* FULL-BLEED 50/50 PROJECT BANDS */}
+      <div className="w-full divide-y divide-white/10">
+        {filteredProjects.map((project, index) => {
+          const activeSlide = activeSlideByProject[project.id] ?? 0;
+          const currentImg = project.images[activeSlide] ?? project.images[0];
+          const reverseLayout = index % 2 === 1;
+
+          return (
+            <article
+              key={project.id}
+              className="w-full grid grid-cols-1 lg:grid-cols-12"
             >
-              <X className="h-6 w-6 text-[#fda4af]" />
-            </button>
-            <div className="relative max-w-6xl max-h-[85vh] w-full h-full rounded-2xl overflow-hidden border-2 sm:border-4 border-white shadow-2xl">
-              <Image
-                src={selectedImage}
-                alt="Enlarged Project Preview"
-                fill
-                className="object-contain"
-              />
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              {/* VISUAL HALF */}
+              <div
+                className={`lg:col-span-6 relative flex flex-col bg-[#150b09] border-b lg:border-b-0 border-white/10 ${
+                  reverseLayout ? "lg:order-2 lg:border-l" : "lg:border-r"
+                }`}
+              >
+                {project.images.length > 0 && currentImg ? (
+                  <>
+                    <div
+                      className="relative w-full flex-1 min-h-[280px] sm:min-h-[380px] lg:min-h-[520px] overflow-hidden cursor-zoom-in group"
+                      onClick={() => setSelectedImage(currentImg)}
+                    >
+                      <Image
+                        src={currentImg}
+                        alt={`${project.title} Preview`}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                        className="object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#150b09]/50 via-transparent to-transparent" />
+
+                      <div className="absolute top-0 left-0 px-4 py-2 bg-[#150b09]/85 border-r border-b border-white/10 font-mono-code text-[10px] text-[#fda4af]">
+                        {project.number} · {activeSlide + 1}/{project.images.length}
+                      </div>
+
+                      <div className="absolute bottom-4 right-4 h-9 w-9 flex items-center justify-center bg-[#150b09]/85 border border-white/25 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                        <Eye className="h-4 w-4" />
+                      </div>
+                    </div>
+
+                    {project.images.length > 1 && (
+                      <div
+                        className="w-full grid border-t border-white/10 divide-x divide-white/10"
+                        style={{
+                          gridTemplateColumns: `repeat(${project.images.length}, minmax(0, 1fr))`,
+                        }}
+                      >
+                        {project.images.map((img, i) => (
+                          <button
+                            key={img}
+                            type="button"
+                            onClick={() =>
+                              setActiveSlideByProject((prev) => ({
+                                ...prev,
+                                [project.id]: i,
+                              }))
+                            }
+                            className={`py-3 text-[11px] font-mono-code transition-colors cursor-pointer ${
+                              activeSlide === i
+                                ? "bg-[#fb7185] text-[#1e110e] font-semibold"
+                                : "bg-[#190d0b] text-white/60 hover:text-white hover:bg-white/5"
+                            }`}
+                          >
+                            Screen 0{i + 1}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </>
+                ) : project.fallbackType === "employment-star" ? (
+                  /* CLEAN EDITORIAL FALLBACK PREVIEW FOR EMPLOYMENT STAR INTERNATIONAL */
+                  <div className="w-full flex-1 min-h-[360px] sm:min-h-[420px] lg:min-h-[520px] bg-gradient-to-br from-[#271412] via-[#3a1a22] to-[#5a1c2e] flex flex-col justify-between">
+                    <div className="px-5 sm:px-8 py-4 border-b border-white/10 flex items-center justify-between text-[11px] font-mono-code">
+                      <span className="text-[#fda4af] font-semibold">
+                        FEATURED CASE STUDY · EN / ID
+                      </span>
+                      <span className="text-white/65">NANNING, CHINA</span>
+                    </div>
+
+                    <div className="px-5 sm:px-8 lg:px-12 py-10 my-auto space-y-7">
+                      <div>
+                        <div className="inline-flex items-center gap-2 text-xs text-[#fda4af] font-mono-code mb-3">
+                          <Globe className="h-3.5 w-3.5 text-[#fb7185]" />
+                          <span>Employment Star International · Job-Seeker Edition</span>
+                        </div>
+                        <p className="font-display text-2xl sm:text-3xl font-bold text-white leading-snug">
+                          Bilingual recruitment platform built across 4 core modules &amp; rule-based validation.
+                        </p>
+                      </div>
+
+                      <div className="grid grid-cols-2 border-y border-white/15 divide-x divide-y divide-white/15">
+                        {[
+                          { idx: "01", title: "Job Search", note: "Bilingual Discovery" },
+                          { idx: "02", title: "Resume Builder", note: "11-Section CV · 70% Rule" },
+                          { idx: "03", title: "Job Applications", note: "Rule-Based Validation" },
+                          { idx: "04", title: "Career Classes", note: "Interview Sharing & Prep" },
+                        ].map((mod) => (
+                          <div key={mod.idx} className="p-4">
+                            <span className="font-mono-code text-[10px] text-[#fda4af] block">
+                              MODULE {mod.idx}
+                            </span>
+                            <span className="font-display text-sm sm:text-base font-bold text-white block mt-0.5">
+                              {mod.title}
+                            </span>
+                            <span className="text-[11px] text-white/65 block mt-0.5">
+                              {mod.note}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="px-5 sm:px-8 py-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-code text-white/75">
+                      <span className="inline-flex items-center gap-1.5">
+                        <Layers className="h-3.5 w-3.5 text-[#fda4af]" />
+                        <span>200+ Bilingual UI Glossary Terms</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 text-emerald-300">
+                        <CheckCircle2 className="h-3.5 w-3.5" />
+                        <span>70% CV Completeness Rule</span>
+                      </span>
+                    </div>
+                  </div>
+                ) : (
+                  /* CLEAN EDITORIAL FALLBACK PREVIEW FOR SPORTMATE */
+                  <div className="w-full flex-1 min-h-[340px] sm:min-h-[400px] lg:min-h-[520px] bg-gradient-to-br from-[#261411] via-[#3c1c23] to-[#5c1e31] flex flex-col justify-between">
+                    <div className="px-5 sm:px-8 py-4 border-b border-white/10 flex items-center justify-between text-[11px] font-mono-code">
+                      <span className="text-[#fda4af]">UX FLOW ARCHITECTURE</span>
+                      <span className="text-white/65">RESPONSIVE UI</span>
+                    </div>
+
+                    <div className="px-5 sm:px-8 lg:px-12 py-10 my-auto">
+                      <div className="inline-flex items-center gap-2 text-xs text-[#fda4af] font-mono-code mb-3">
+                        <MapPin className="h-3.5 w-3.5 text-[#fb7185]" />
+                        <span>End-to-End Venue Booking Flow</span>
+                      </div>
+                      <p className="font-display text-2xl sm:text-3xl font-bold text-white leading-snug mb-8">
+                        Discover sports venues, inspect court schedules, and book seamlessly across devices.
+                      </p>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-3 border-y border-white/15 divide-y sm:divide-y-0 sm:divide-x divide-white/15">
+                        {[
+                          { step: "01", label: "Venue Discovery", meta: "Filter & Availability" },
+                          { step: "02", label: "Slot Selection", meta: "Live Court Schedule" },
+                          { step: "03", label: "Instant Booking", meta: "Confirmation Flow" },
+                        ].map((flow) => (
+                          <div key={flow.step} className="py-4 sm:px-4 first:sm:pl-0 last:sm:pr-0">
+                            <span className="font-mono-code text-[10px] text-[#fda4af] block">
+                              STEP {flow.step}
+                            </span>
+                            <span className="font-display text-sm font-bold text-white block mt-1">
+                              {flow.label}
+                            </span>
+                            <span className="text-[11px] text-white/65 block mt-0.5">
+                              {flow.meta}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="px-5 sm:px-8 py-4 border-t border-white/10 flex items-center justify-between text-[11px] font-mono-code text-white/75">
+                      <span>Sports Venue Platform</span>
+                      <span className="text-emerald-300">Mobile &amp; Web Ready</span>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* EDITORIAL SPEC HALF */}
+              <div
+                className={`lg:col-span-6 flex flex-col justify-between ${
+                  reverseLayout ? "lg:order-1" : ""
+                }`}
+              >
+                {/* TOP META */}
+                <div className="px-5 sm:px-8 lg:px-12 py-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span className="font-mono-code text-[#fda4af] font-medium">
+                    {project.featured ? "Featured · " : ""}
+                    {project.categoryLabel}
+                  </span>
+                  <span className="font-mono-code text-white/50">{project.year}</span>
+                </div>
+
+                {/* BODY */}
+                <div className="px-5 sm:px-8 lg:px-12 py-9 sm:py-11 flex-1">
+                  <h3 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
+                    {project.title}
+                  </h3>
+                  <p className="mt-2 font-mono-code text-xs text-[#fb7185] font-medium">
+                    {project.role}
+                  </p>
+
+                  <p className="mt-5 text-sm sm:text-base text-white/75 leading-relaxed">
+                    {project.summary}
+                  </p>
+
+                  {/* DELIVERABLES STRIP (IF PRESENT) */}
+                  {project.deliverables && (
+                    <p className="mt-5 font-mono-code text-xs text-[#fda4af] leading-relaxed">
+                      {project.deliverables.join("  •  ")}
+                    </p>
+                  )}
+
+                  {/* 3-COL METRICS */}
+                  <div className="mt-7 grid grid-cols-3 border-y border-white/10 divide-x divide-white/10">
+                    {project.metrics.map((item) => (
+                      <div key={item.label} className="py-3.5 px-3 first:pl-0 last:pr-0">
+                        <span className="block font-mono-code text-[10px] uppercase tracking-wider text-white/45">
+                          {item.label}
+                        </span>
+                        <span className="block text-xs font-semibold text-white mt-1 truncate">
+                          {item.value}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* HIGHLIGHTS */}
+                  <ul className="mt-6 space-y-2.5">
+                    {project.highlights.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2.5 text-xs sm:text-sm text-white/80 leading-relaxed"
+                      >
+                        <ArrowRight className="h-4 w-4 text-[#fb7185] mt-0.5 shrink-0" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* INLINE TAGS */}
+                  <p className="mt-7 pt-5 border-t border-white/10 font-mono-code text-[11px] text-white/55">
+                    {project.tags.join("  ·  ")}
+                  </p>
+                </div>
+
+                {/* ACTION ROW */}
+                {(project.liveUrl || project.githubUrl) && (
+                  <div className="w-full grid grid-cols-1 sm:grid-cols-2 border-t border-white/10 sm:divide-x divide-white/10 font-mono-code text-xs uppercase tracking-widest">
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-between px-5 sm:px-8 lg:px-12 py-4 bg-[#fb7185] text-[#1e110e] font-semibold hover:bg-[#fda4af] transition-colors"
+                      >
+                        <span>Live Portal</span>
+                        <ExternalLink className="h-4 w-4" />
+                      </a>
+                    )}
+
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`flex items-center justify-between px-5 sm:px-8 lg:px-12 py-4 text-white hover:bg-white hover:text-[#1e110e] transition-colors border-t sm:border-t-0 border-white/10 ${
+                          !project.liveUrl ? "sm:col-span-2" : ""
+                        }`}
+                      >
+                        <span className="flex items-center gap-2">
+                          <Github className="h-4 w-4" />
+                          <span>Repository</span>
+                        </span>
+                        <ExternalLink className="h-4 w-4" />
+                      </a>
+                    )}
+                  </div>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      {/* LIGHTBOX */}
+      {selectedImage && (
+        <div
+          onClick={() => setSelectedImage(null)}
+          className="fixed inset-0 z-50 bg-black/90 p-4 sm:p-10 flex items-center justify-center cursor-zoom-out"
+        >
+          <button
+            type="button"
+            onClick={() => setSelectedImage(null)}
+            className="absolute top-5 right-5 h-10 w-10 flex items-center justify-center border border-white/25 bg-black/70 text-white hover:bg-[#fb7185] hover:text-[#1e110e] transition-colors z-50"
+            aria-label="Close Preview"
+          >
+            <X className="h-5 w-5" />
+          </button>
+          <div className="relative max-w-6xl max-h-[85vh] w-full h-full border border-white/15">
+            <Image
+              src={selectedImage}
+              alt="Enlarged Project Preview"
+              fill
+              sizes="100vw"
+              className="object-contain"
+            />
+          </div>
+        </div>
+      )}
     </section>
   );
 }

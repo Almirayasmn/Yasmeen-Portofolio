@@ -1,17 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
-import {
-  Calendar,
-  Building,
-  CheckCircle,
-  ChevronDown,
-  Sparkles,
-  MapPin,
-  Plus,
-  Minus,
-} from "lucide-react";
+import { MapPin, Plus, Minus, ArrowRight } from "lucide-react";
 
 interface ExperienceItem {
   id: string;
@@ -22,414 +12,290 @@ interface ExperienceItem {
   type: string;
   location: string;
   summary: string;
-  description: string;
   points: string[];
   skills: string[];
 }
 
 const experiences: ExperienceItem[] = [
   {
-    id: "kemendikdasmen-monitoring",
-    year: "JUL — SEP",
-    period: "July — September (Contract)",
-    company: "Ministry of Primary and Secondary Education (Kemendikdasmen)",
-    role: "Monitoring Staff — School Revitalization Program",
-    type: "Operations & Program Monitoring",
-    location: "Jakarta, Indonesia (Hybrid)",
+    id: "houpu-international",
+    year: "Nov 2026 — Present",
+    period: "Nov 2026 – Jan 2027",
+    company: "Houpu International",
+    role: "Team Lead & Product Requirements Intern",
+    type: "Cross-Border Internship",
+    location: "Nanning, China (Cross-Border China–Indonesia Project)",
     summary:
-      "Monitored nationwide school revitalization milestones, validated field reporting data, and escalated operational bottlenecks for leadership.",
-    description:
-      "Monitored facilitator performance, reporting workflows, and school infrastructure revitalization progress on a national scale. Synthesized field reports, validated data consistency, and proactively escalated operational bottlenecks.",
+      "Led Team 3 (3-person cross-border team) across an 8-week schedule to build the bilingual (EN/ID) Employment Star International job-seeker web platform.",
     points: [
-      "Tracked and evaluated facilitator milestones across nationwide school sites.",
-      "Analyzed daily operational submissions and identified inconsistencies or reporting delays.",
-      "Prepared synthesized monitoring analysis and actionable escalation briefings for leadership.",
-      "Coordinated cross-functional follow-ups with field teams and regional stakeholders.",
+      "Led a 3-person cross-border team (Team 3) across an 8-week delivery schedule to build the bilingual (English/Indonesian) Employment Star International (Job-Seeker Edition) web platform.",
+      "Authored 2 user personas, 5 end-to-end user scenarios, and detailed user flows covering 4 core modules: Job Search, an 11-Section Resume Builder, Job Applications, and Career Classes.",
+      "Defined comprehensive field specifications, rule-based validation logic (including a 70% CV completeness threshold), acceptance criteria, and a 200+ term bilingual UI glossary to align product requirements with frontend and backend development.",
+      "Collaborated on frontend UI implementation, dataset synchronization, and QA verification prior to deployment.",
     ],
-    skills: ["Program Monitoring", "Operational Analysis", "Reporting Pipelines", "Stakeholder Alignment"],
+    skills: [
+      "Team Leadership",
+      "Product Requirements",
+      "System Analysis",
+      "Bilingual UI Glossary (EN/ID)",
+      "Rule-Based Validation",
+      "Acceptance Criteria",
+      "Frontend UI & QA",
+    ],
+  },
+  {
+    id: "kemendikdasmen-monitoring",
+    year: "Jul 2026 — Sep 2026",
+    period: "July 2026 – Sept 2026",
+    company: "Ministry of Primary and Secondary Education, Indonesia",
+    role: "Monitoring Staff — School Revitalization Program",
+    type: "Operations & Monitoring",
+    location: "Jakarta, Indonesia",
+    summary:
+      "Monitored facilitator performance, daily reports, and school-level documentation across the School Revitalization Program using spreadsheet-based tracking systems.",
+    points: [
+      "Monitored facilitator performance, daily reports, and school-level documentation across the School Revitalization Program using spreadsheet-based tracking systems.",
+      "Identified data anomalies, incomplete submissions, and operational gaps across participating schools.",
+      "Prepared structured monitoring analyses and coordinated with team members for timely resolution.",
+    ],
+    skills: [
+      "Program Monitoring",
+      "Spreadsheet Tracking",
+      "Anomaly Detection",
+      "Monitoring Analysis",
+      "Team Coordination",
+    ],
   },
   {
     id: "kemendikdasmen-verificator",
-    year: "2024 — 2025",
-    period: "Contract",
-    company: "Ministry of Primary and Secondary Education (Kemendikdasmen)",
-    role: "Data Verificator — Digitalization of Elementary Schools",
-    type: "Data Governance & Quality Assurance",
+    year: "Sep 2025 — Jun 2026",
+    period: "Sept 2025 – June 2026",
+    company: "Ministry of Primary and Secondary Education, Indonesia",
+    role: "Data Verificator — Digitalization of Elementary Schools Program",
+    type: "Data Verification & QA",
     location: "Jakarta, Indonesia",
     summary:
-      "Executed data auditing and compliance verification for the national Elementary School Digitalization initiative and equipment allocation.",
-    description:
-      "Conducted rigorous data auditing and verification for the national Elementary School Digitalization initiative, ensuring school recipient data was 100% compliant, accurate, and ready for equipment distribution.",
+      "Verified and validated school-level submissions to ensure accuracy, completeness, and consistency with established program requirements.",
     points: [
-      "Executed systematic data verification against strict institutional compliance guidelines.",
-      "Identified data anomalies, duplicate submissions, and incomplete records across school datasets.",
-      "Coordinated data correction protocols directly with regional operators and coordinators.",
-      "Maintained structured, audit-ready documentation to support operational decision-making.",
+      "Verified and validated school-level submissions to ensure accuracy, completeness, and consistency with established program requirements.",
+      "Identified discrepancies requiring follow-up and coordinated with relevant stakeholders.",
+      "Maintained structured documentation to support operational reporting.",
     ],
-    skills: ["Data Verification", "Quality Assurance", "Data Cleanliness", "Cross-Team Coordination"],
+    skills: [
+      "Data Verification",
+      "Compliance Validation",
+      "Discrepancy Follow-Up",
+      "Stakeholder Coordination",
+      "Operational Reporting",
+    ],
   },
   {
     id: "icp-devrel",
-    year: "2024 — 2025",
-    period: "Remote Contract",
+    year: "Jun 2025 — Aug 2025",
+    period: "June 2025 – Aug 2025",
     company: "ICP Hub Indonesia",
     role: "Developer Relations Assistant",
-    type: "DevRel & Ecosystem Growth",
-    location: "Remote (Contract)",
+    type: "DevRel & Community",
+    location: "Jakarta, Indonesia (Remote)",
     summary:
-      "Spearheaded Web3 developer outreach, campus roadshows, hackathon facilitation, and developer community engagement across Indonesia.",
-    description:
-      "Spearheaded developer engagement, university outreach, and community facilitation for Internet Computer Protocol (ICP) Web3 initiatives across Indonesian campuses and tech hubs.",
+      "Conducted university and developer outreach for Web3 hackathon initiatives and managed community communication across Telegram and Discord.",
     points: [
-      "Executed university outreach roadshows and campus developer onboarding sessions.",
-      "Actively managed, moderated, and grew developer communities on Telegram and Discord.",
-      "Assisted in coordinating Web3 hackathons, submission reviews, and participant support.",
-      "Bridged communication between core ecosystem partners, student founders, and developers.",
+      "Conducted university and developer outreach for Web3 hackathon initiatives and developer-focused programs, managing community communication across Telegram and Discord.",
+      "Assisted with event coordination, participant management, external stakeholder communication, and program documentation.",
     ],
-    skills: ["Developer Relations", "Community Management", "Web3 Outreach", "Discord & Telegram", "Hackathons"],
+    skills: [
+      "Developer Relations",
+      "Web3 Hackathons",
+      "University Outreach",
+      "Telegram & Discord",
+      "Event Coordination",
+    ],
   },
 ];
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.06,
-      delayChildren: 0.04,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 10 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.35,
-      ease: [0.16, 1, 0.3, 1],
-    },
-  },
-};
-
 export default function Experience() {
-  const [expandedIds, setExpandedIds] = useState<string[]>(["kemendikdasmen-monitoring"]);
+  const [expandedIds, setExpandedIds] = useState<string[]>(["houpu-international"]);
 
-  const toggleCard = (id: string) => {
+  const toggleRow = (id: string) => {
     setExpandedIds((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
     );
   };
 
-  const expandAll = () => {
-    setExpandedIds(experiences.map((e) => e.id));
-  };
-
-  const collapseAll = () => {
-    setExpandedIds([]);
-  };
-
   const allExpanded = expandedIds.length === experiences.length;
 
   return (
-    <section id="experience" className="relative py-20 sm:py-28 md:py-36 text-white overflow-hidden">
-      <div className="relative z-10 mx-auto max-w-[1500px] px-4 sm:px-8 md:px-12">
-        
-        {/* HUD SECTION HEADER */}
-        <div className="mb-10 sm:mb-14 flex items-center justify-between pb-4 sm:pb-6 border-b border-white/15">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="flex items-center gap-2.5 sm:gap-3 font-mono-code text-[11px] sm:text-xs font-bold tracking-wider text-[#fda4af]"
-          >
-            <span className="h-2 w-2 rounded-full bg-[#fb7185] shadow-[0_0_8px_rgba(251,113,133,0.8)]" />
-            <span>[ 02 // PROFESSIONAL TIMELINE ]</span>
-          </motion.div>
+    <section
+      id="experience"
+      className="w-full bg-[#1e110e] text-white border-b border-white/10"
+    >
+      {/* SECTION BAR */}
+      <div className="w-full flex flex-wrap items-center justify-between gap-3 px-5 sm:px-8 lg:px-14 py-4 border-b border-white/10 text-xs">
+        <span className="font-mono-code font-semibold uppercase tracking-widest text-[#fda4af]">
+          02 — Work &amp; Internship Experience
+        </span>
 
-          <div className="flex items-center gap-2.5 sm:gap-3">
-            <motion.button
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.96 }}
-              onClick={allExpanded ? collapseAll : expandAll}
-              className="inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 px-3 sm:px-3.5 py-1 text-[11px] sm:text-xs font-mono-code font-bold tracking-wider text-white transition-colors"
-            >
-              {allExpanded ? (
-                <>
-                  <Minus className="h-3 w-3 text-[#fda4af]" />
-                  <span>COLLAPSE</span>
-                </>
-              ) : (
-                <>
-                  <Plus className="h-3 w-3 text-[#fda4af]" />
-                  <span>EXPAND ALL</span>
-                </>
-              )}
-            </motion.button>
-            <div className="hidden sm:inline-flex items-center gap-2 rounded-full bg-emerald-500/20 border border-emerald-400/30 px-3 py-1 text-xs font-mono-code font-bold tracking-wider text-emerald-300">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
-              </span>
-              <span>OPEN_TO_WORK</span>
-            </div>
-          </div>
+        <button
+          type="button"
+          onClick={() =>
+            setExpandedIds(allExpanded ? [] : experiences.map((e) => e.id))
+          }
+          className="inline-flex items-center gap-1.5 font-mono-code text-xs text-white/75 hover:text-[#fda4af] transition-colors cursor-pointer"
+        >
+          {allExpanded ? (
+            <>
+              <Minus className="h-3.5 w-3.5 text-[#fb7185]" />
+              <span>Collapse All</span>
+            </>
+          ) : (
+            <>
+              <Plus className="h-3.5 w-3.5 text-[#fb7185]" />
+              <span>Expand All</span>
+            </>
+          )}
+        </button>
+      </div>
+
+      {/* HEADER SPLIT */}
+      <div className="w-full grid grid-cols-1 lg:grid-cols-12 border-b border-white/10 lg:divide-x divide-white/10">
+        <div className="lg:col-span-7 px-5 sm:px-8 lg:px-14 py-14 sm:py-20">
+          <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.5rem] font-bold leading-[1.06] tracking-[-0.03em] text-white">
+            Proven track record of{" "}
+            <span className="text-[#fda4af] italic">execution &amp; impact.</span>
+          </h2>
         </div>
 
-        {/* SECTION TITLE */}
-        <div className="grid gap-8 sm:gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-end mb-12 sm:mb-16">
-          <div>
-            <motion.h2
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="font-display text-3xl sm:text-5xl lg:text-7xl font-bold leading-[1.05] tracking-tight text-white"
-            >
-              Proven track record of{" "}
-              <span className="text-[#fda4af] italic">execution & impact.</span>
-            </motion.h2>
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="space-y-2.5 sm:space-y-3"
-          >
-            <p className="text-xs sm:text-base leading-relaxed text-white/85 font-normal">
-              Demonstrated experience across government education programs, high-growth Web3 developer ecosystems, and cross-functional teams with high accountability.
-            </p>
-            <p className="text-[11px] sm:text-xs font-mono-code text-[#fda4af] font-semibold flex items-center gap-1.5">
-              <Sparkles className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[#fb7185] shrink-0" />
-              <span>Tap any card to view detailed responsibilities & impact.</span>
-            </p>
-          </motion.div>
+        <div className="lg:col-span-5 px-5 sm:px-8 lg:px-14 py-8 sm:py-14 lg:py-20 flex flex-col justify-end border-t lg:border-t-0 border-white/10">
+          <p className="text-sm sm:text-base leading-relaxed text-white/70">
+            Hands-on leadership across an international China–Indonesia internship at Houpu International, national education programs at Kemendikdasmen, and Web3 developer ecosystems.
+          </p>
         </div>
+      </div>
 
-        {/* EXPERIENCE TIMELINE INTERACTIVE ACCORDION CARDS */}
-        <LayoutGroup>
-          <div className="space-y-4 sm:space-y-5">
-            {experiences.map((exp, index) => {
-              const isExpanded = expandedIds.includes(exp.id);
+      {/* EDGE-TO-EDGE LEDGER */}
+      <div className="w-full divide-y divide-white/10">
+        {experiences.map((exp, index) => {
+          const isExpanded = expandedIds.includes(exp.id);
+          return (
+            <div
+              key={exp.id}
+              className={`relative w-full transition-colors duration-150 ${
+                isExpanded ? "bg-white/[0.03]" : "hover:bg-white/[0.02]"
+              }`}
+            >
+              <div
+                className={`absolute left-0 top-0 bottom-0 w-[3px] transition-colors duration-150 ${
+                  isExpanded ? "bg-[#fb7185]" : "bg-transparent"
+                }`}
+              />
 
-              return (
-                <motion.article
-                  layout
-                  key={exp.id}
-                  initial={{ opacity: 0, y: 25 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-30px" }}
-                  transition={{
-                    layout: { duration: 0.4, ease: [0.16, 1, 0.3, 1] },
-                    opacity: { duration: 0.45, delay: index * 0.08 },
-                    y: { duration: 0.45, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] },
-                  }}
-                  className={`group relative rounded-3xl backdrop-blur-2xl border transition-all duration-300 overflow-hidden ${
-                    isExpanded
-                      ? "bg-black/40 border-[#fb7185]/80 shadow-[0_10px_40px_rgba(251,113,133,0.22)]"
-                      : "bg-black/25 border-white/20 hover:border-white/40 hover:bg-black/35 hover:shadow-lg"
-                  }`}
-                >
-                  {/* ACTIVE ACCENT GLOW BAR */}
-                  <div
-                    className={`absolute top-0 left-0 right-0 h-[2px] transition-opacity duration-300 ${
+              <button
+                type="button"
+                onClick={() => toggleRow(exp.id)}
+                aria-expanded={isExpanded}
+                className="w-full text-left px-5 sm:px-8 lg:px-14 py-7 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start lg:items-center cursor-pointer"
+              >
+                {/* PERIOD */}
+                <div className="lg:col-span-3 flex flex-row lg:flex-col items-baseline lg:items-start justify-between gap-1">
+                  <span className="font-mono-code text-xs font-semibold text-[#fda4af]">
+                    0{index + 1} · {exp.year}
+                  </span>
+                  <span className="font-mono-code text-[11px] text-white/50">
+                    {exp.period}
+                  </span>
+                </div>
+
+                {/* ROLE & COMPANY */}
+                <div className="lg:col-span-6">
+                  <h3 className="font-display text-xl sm:text-2xl font-bold text-white leading-snug">
+                    {exp.role}
+                  </h3>
+                  <p className="mt-1 text-sm font-medium text-[#fda4af]/90">
+                    {exp.company}
+                  </p>
+                  {!isExpanded && (
+                    <p className="mt-2 text-xs sm:text-sm text-white/60 line-clamp-2">
+                      {exp.summary}
+                    </p>
+                  )}
+                </div>
+
+                {/* LOCATION & TOGGLE */}
+                <div className="lg:col-span-3 flex items-center justify-between lg:justify-end gap-4 pt-2 lg:pt-0 border-t lg:border-t-0 border-white/10">
+                  <div className="lg:text-right">
+                    <span className="block text-xs font-medium text-white/80">
+                      {exp.type}
+                    </span>
+                    <span className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-white/50">
+                      <MapPin className="h-3 w-3 text-[#fb7185] shrink-0" />
+                      <span className="truncate max-w-[220px]">{exp.location}</span>
+                    </span>
+                  </div>
+
+                  <span
+                    className={`h-8 w-8 shrink-0 flex items-center justify-center border transition-colors ${
                       isExpanded
-                        ? "opacity-100 bg-gradient-to-r from-transparent via-[#fb7185] to-transparent"
-                        : "opacity-0"
+                        ? "bg-[#fb7185] border-[#fb7185] text-[#1e110e]"
+                        : "border-white/20 text-white"
                     }`}
-                  />
-
-                  {/* CLICKABLE HEADER AREA */}
-                  <button
-                    type="button"
-                    onClick={() => toggleCard(exp.id)}
-                    aria-expanded={isExpanded}
-                    className="w-full text-left p-4 sm:p-7 md:p-8 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#fb7185] rounded-3xl transition-colors"
                   >
-                    {/* TOP META ROW */}
-                    <div className="flex flex-wrap items-center justify-between gap-2.5 mb-3 sm:mb-4">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-mono-code font-bold text-[#fda4af] bg-[#fb7185]/20 border border-[#fb7185]/30 px-3 py-0.5 sm:py-1 rounded-full">
-                          <Calendar className="h-3 w-3 text-[#fb7185]" />
-                          {exp.year}
-                        </span>
-                        <span className="text-[10px] sm:text-xs font-mono-code text-white/70 font-semibold">
-                          // {exp.period}
-                        </span>
-                      </div>
+                    {isExpanded ? (
+                      <Minus className="h-3.5 w-3.5" />
+                    ) : (
+                      <Plus className="h-3.5 w-3.5" />
+                    )}
+                  </span>
+                </div>
+              </button>
 
-                      <span className="rounded-full border border-white/20 bg-white/10 px-2.5 sm:px-3 py-0.5 text-[10px] sm:text-[11px] font-mono-code uppercase tracking-wider text-white font-bold">
-                        {exp.type}
+              {isExpanded && (
+                <div className="w-full grid grid-cols-1 lg:grid-cols-12 border-t border-white/10 lg:divide-x divide-white/10 bg-black/15">
+                  <div className="lg:col-span-8 px-5 sm:px-8 lg:px-14 py-7 sm:py-9">
+                    <ul className="divide-y divide-white/10 border-y border-white/10">
+                      {exp.points.map((point) => (
+                        <li
+                          key={point}
+                          className="py-3.5 flex items-start gap-3 text-xs sm:text-sm text-white/85 leading-relaxed"
+                        >
+                          <ArrowRight className="h-4 w-4 text-[#fb7185] mt-0.5 shrink-0" />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="lg:col-span-4 px-5 sm:px-8 lg:px-10 py-7 sm:py-9 flex flex-col justify-between gap-6 border-t lg:border-t-0 border-white/10">
+                    <div>
+                      <span className="font-mono-code text-[11px] uppercase tracking-widest text-white/50 block mb-3">
+                        Core Focus
                       </span>
-                    </div>
-
-                    {/* ROLE & COMPANY ROW WITH TOGGLE INDICATOR */}
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
-                      <div className="space-y-1 max-w-3xl">
-                        <h3 className="font-display text-lg sm:text-2xl md:text-3xl font-bold text-white leading-tight group-hover:text-[#fda4af] transition-colors">
-                          {exp.role}
-                        </h3>
-                        <div className="flex items-center gap-1.5 text-xs sm:text-sm font-mono-code font-bold uppercase tracking-wider text-[#fda4af]">
-                          <Building className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0 text-[#fb7185]" />
-                          <span className="line-clamp-1">{exp.company}</span>
-                        </div>
-                      </div>
-
-                      {/* INTERACTIVE EXPAND BUTTON */}
-                      <div className="shrink-0 pt-1 sm:pt-0 self-start sm:self-center">
-                        <motion.div
-                          whileHover={{ scale: 1.05 }}
-                          whileTap={{ scale: 0.95 }}
-                          className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border text-[11px] sm:text-xs font-mono-code font-bold tracking-wider transition-all duration-300 ${
-                            isExpanded
-                              ? "bg-[#fb7185] text-[#25120f] border-[#fb7185] shadow-[0_0_16px_rgba(251,113,133,0.5)]"
-                              : "bg-white/10 text-white border-white/20 group-hover:border-[#fb7185]/60 group-hover:bg-white/15"
-                          }`}
-                        >
-                          <span>{isExpanded ? "HIDE DETAILS" : "VIEW DETAILS"}</span>
-                          <motion.div
-                            animate={{ rotate: isExpanded ? 180 : 0 }}
-                            transition={{ type: "spring", stiffness: 350, damping: 22 }}
+                      <div className="flex flex-wrap gap-x-4 gap-y-2">
+                        {exp.skills.map((skill) => (
+                          <span
+                            key={skill}
+                            className="text-xs text-white/85 border-b border-[#fb7185]/40 pb-0.5"
                           >
-                            <ChevronDown className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                          </motion.div>
-                        </motion.div>
+                            {skill}
+                          </span>
+                        ))}
                       </div>
                     </div>
 
-                    {/* SHORT PREVIEW SUMMARY */}
-                    {!isExpanded && (
-                      <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.2 }}
-                        className="mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-white/75"
-                      >
-                        <p className="line-clamp-2 sm:line-clamp-1 font-normal text-white/80 text-[11px] sm:text-xs">
-                          {exp.summary}
-                        </p>
-                        <div className="flex items-center gap-1.5 shrink-0 text-[10px] sm:text-[11px] font-mono-code text-white/60">
-                          <MapPin className="h-3 w-3 text-[#fda4af]" />
-                          <span>{exp.location}</span>
-                        </div>
-                      </motion.div>
-                    )}
-                  </button>
-
-                  {/* EXPANDED DETAILED DRAWER CONTENT */}
-                  <AnimatePresence initial={false}>
-                    {isExpanded && (
-                      <motion.div
-                        key="expanded-content"
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{
-                          height: { duration: 0.42, ease: [0.16, 1, 0.3, 1] },
-                          opacity: { duration: 0.3, ease: "easeInOut" },
-                        }}
-                        className="overflow-hidden border-t border-white/15"
-                      >
-                        <motion.div
-                          variants={containerVariants}
-                          initial="hidden"
-                          animate="show"
-                          className="p-4 sm:p-7 md:p-10 bg-black/20"
-                        >
-                          <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_0.7fr] gap-6 sm:gap-8">
-                            
-                            {/* LEFT: FULL DESCRIPTION & DETAILED BULLET POINTS */}
-                            <div className="space-y-4 sm:space-y-6">
-                              <motion.div variants={itemVariants}>
-                                <span className="text-[10px] sm:text-xs font-mono-code uppercase tracking-wider text-[#fda4af] font-bold block mb-1.5">
-                                  // OVERVIEW & SCOPE
-                                </span>
-                                <p className="text-xs sm:text-base leading-relaxed text-white/90 font-normal">
-                                  {exp.description}
-                                </p>
-                              </motion.div>
-
-                              <motion.div variants={itemVariants}>
-                                <span className="text-[10px] sm:text-xs font-mono-code uppercase tracking-wider text-white/70 font-bold block mb-2 sm:mb-3">
-                                  KEY CONTRIBUTIONS & IMPACT
-                                </span>
-                                <div className="space-y-2 sm:space-y-2.5">
-                                  {exp.points.map((point) => (
-                                    <motion.div
-                                      key={point}
-                                      variants={itemVariants}
-                                      className="flex items-start gap-2.5 text-xs sm:text-sm text-white/90 font-normal leading-relaxed bg-white/5 p-2.5 sm:p-3.5 rounded-2xl border border-white/10 hover:border-white/20 transition-colors"
-                                    >
-                                      <CheckCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#fb7185] mt-0.5 shrink-0" />
-                                      <span>{point}</span>
-                                    </motion.div>
-                                  ))}
-                                </div>
-                              </motion.div>
-                            </div>
-
-                            {/* RIGHT: TOOLS, PROTOCOLS & WORK ENVIRONMENT */}
-                            <motion.div
-                              variants={itemVariants}
-                              className="lg:border-l lg:border-white/15 lg:pl-8 flex flex-col justify-between space-y-4 sm:space-y-6 pt-4 lg:pt-0 border-t lg:border-t-0 border-white/10"
-                            >
-                              <div>
-                                <span className="text-[10px] sm:text-xs font-mono-code uppercase tracking-wider text-white/70 font-bold block mb-2 sm:mb-3">
-                                  TOOLS & DOMAIN PROTOCOLS
-                                </span>
-                                <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                                  {exp.skills.map((skill) => (
-                                    <span
-                                      key={skill}
-                                      className="rounded-xl bg-white/10 border border-white/15 px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-mono-code text-white font-semibold shadow-xs"
-                                    >
-                                      {skill}
-                                    </span>
-                                  ))}
-                                </div>
-                              </div>
-
-                              <div className="pt-4 sm:pt-6 border-t border-white/15 space-y-2.5 sm:space-y-3">
-                                <div>
-                                  <span className="text-[10px] sm:text-xs font-mono-code uppercase tracking-wider text-white/60 font-bold block">
-                                    LOCATION & WORK MODE
-                                  </span>
-                                  <div className="flex items-center gap-2 mt-1">
-                                    <MapPin className="h-3.5 w-3.5 text-[#fb7185] shrink-0" />
-                                    <p className="text-xs sm:text-sm font-mono-code text-white font-bold">
-                                      {exp.location}
-                                    </p>
-                                  </div>
-                                </div>
-
-                                <motion.button
-                                  whileHover={{ scale: 1.02 }}
-                                  whileTap={{ scale: 0.98 }}
-                                  type="button"
-                                  onClick={() => toggleCard(exp.id)}
-                                  className="w-full mt-2 py-2 sm:py-2.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] sm:text-xs font-mono-code font-bold text-white/80 hover:text-white transition-all text-center"
-                                >
-                                  ↑ Close Details
-                                </motion.button>
-                              </div>
-                            </motion.div>
-
-                          </div>
-                        </motion.div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </motion.article>
-              );
-            })}
-          </div>
-        </LayoutGroup>
-
+                    <div className="pt-4 border-t border-white/10">
+                      <span className="font-mono-code text-[10px] uppercase tracking-widest text-white/45 block">
+                        Location
+                      </span>
+                      <p className="mt-1 text-xs font-medium text-white flex items-center gap-1.5">
+                        <MapPin className="h-3.5 w-3.5 text-[#fb7185] shrink-0" />
+                        <span>{exp.location}</span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          );
+        })}
       </div>
     </section>
   );

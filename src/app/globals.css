@@ -1,12 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-/* ============================= */
-/* GLOBAL RESET & PASTEL BASE */
-/* ============================= */
 
 * {
   box-sizing: border-box;
@@ -14,98 +8,71 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #fdf2f8;
+  background-color: #1e110e;
 }
 
 body {
   margin: 0;
-  background-color: #fdf2f8;
-  color: #2b1810;
-  font-family: "Plus Jakarta Sans", "Manrope", system-ui, -apple-system, sans-serif;
+  background-color: #1e110e;
+  color: #fffbfd;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
+  text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: #2b1810;
-  color: #fce7f3;
+  background: #fb7185;
+  color: #1e110e;
 }
 
-/* ============================= */
-/* TYPOGRAPHY */
-/* ============================= */
-
 .font-display {
-  font-family: "Space Grotesk", "Syne", sans-serif;
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
 }
 
 .font-mono-code {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-/* ============================= */
-/* PASTEL CONTINUOUS MESH & GRID */
-/* ============================= */
-
-.pastel-grid {
-  background-image: 
-    linear-gradient(to right, rgba(43, 24, 16, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(43, 24, 16, 0.04) 1px, transparent 1px);
-  background-size: 55px 55px;
+/* Pure GPU-composited marquee — zero JS main-thread overhead */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
-.pastel-dots {
-  background-image: radial-gradient(rgba(43, 24, 16, 0.07) 1px, transparent 1px);
-  background-size: 28px 28px;
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 30s linear infinite;
+  will-change: transform;
 }
 
-/* ============================= */
-/* GLASSMORPHISM CARDS */
-/* ============================= */
-
-.glass-card {
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(43, 24, 16, 0.12);
-  box-shadow: 0 15px 35px 0 rgba(43, 24, 16, 0.05);
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }
-
-.glass-card-hover {
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.glass-card-hover:hover {
-  background: rgba(255, 255, 255, 0.92);
-  border-color: rgba(225, 29, 72, 0.45);
-  box-shadow: 0 20px 45px -5px rgba(225, 29, 72, 0.14);
-  transform: translateY(-4px);
-}
-
-.text-gradient-fanta {
-  background: linear-gradient(135deg, #e11d48 0%, #fb7185 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* ============================= */
-/* CUSTOM SCROLLBAR */
-/* ============================= */
 
 ::-webkit-scrollbar {
-  width: 7px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #fdf2f8;
+  background: #1e110e;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(43, 24, 16, 0.25);
-  border-radius: 9999px;
+  background: rgba(251, 113, 133, 0.35);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(225, 29, 72, 0.6);
+  background: rgba(225, 29, 72, 0.75);
 }
 
 a {

@@ -34,9 +34,9 @@ const config: Config = {
       },
 
       fontFamily: {
-        sans: ["Plus Jakarta Sans", "Manrope", "system-ui", "-apple-system", "sans-serif"],
-        display: ["Space Grotesk", "Syne", "Manrope", "system-ui", "sans-serif"],
-        mono: ["JetBrains Mono", "SF Mono", "Fira Code", "monospace"],
+        sans: ["var(--font-sans)", "system-ui", "-apple-system", "sans-serif"],
+        display: ["var(--font-display)", "var(--font-sans)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
       },
 
       letterSpacing: {

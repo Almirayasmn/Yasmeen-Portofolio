@@ -1,232 +1,180 @@
-"use client";
+import { Layout, FileText, Code2, GraduationCap, Award, Languages, Globe } from "lucide-react";
 
-import { motion } from "framer-motion";
-import { Users, Laptop, Activity, CheckCircle2, Sparkles } from "lucide-react";
+const credentials = [
+  {
+    title: "D4 Informatics Engineering",
+    subtitle: "Politeknik Negeri Jakarta · Sept 2023 – Present (Exp. 2027)",
+    desc: "Coursework: UI/UX Design, Software Development, Mobile Computing, Project Management, Software Quality Assurance, Database & Decision Support Systems.",
+    icon: GraduationCap,
+  },
+  {
+    title: "BNSP Certified",
+    subtitle: "Junior Web Developer Certification",
+    desc: "Nationally certified in web development engineering practices, clean architecture, and software delivery standards.",
+    icon: Award,
+  },
+  {
+    title: "Languages",
+    subtitle: "Indonesian · English · Mandarin (HSK 1)",
+    desc: "Indonesian (Native), English (Bilingual UX & professional), and Mandarin Chinese (HSK 1 — 155/200, Passed).",
+    icon: Languages,
+  },
+  {
+    title: "Cross-Border Delivery",
+    subtitle: "Nanning, China & Jakarta, Indonesia",
+    desc: "Leading cross-functional teams across an 8-week schedule with bilingual (EN/ID) glossaries, specs, and QA verification.",
+    icon: Globe,
+  },
+];
 
 const pillars = [
   {
     number: "01",
-    title: "Developer Relations & Advocacy",
-    role: "DEVREL & COMMUNITY",
+    title: "UI/UX Design & Prototyping",
+    role: "Product Design & Figma",
     description:
-      "Facilitating developer onboarding, university roadshows, Web3 community facilitation, and technical hackathon operations across digital channels (Discord/Telegram).",
+      "Translating user needs into intuitive digital interfaces through user personas, end-to-end user flows, wireframing, and interactive Figma prototypes.",
     highlights: [
-      "Developer ecosystem outreach & campus roadshows",
-      "Technical hackathon moderation & participant guidance",
-      "Developer documentation & technical communication",
-      "Global Web3 & community management pipelines",
+      "User personas, scenarios & cross-module user flows",
+      "Wireframing & interactive Figma prototyping",
+      "Accessible, responsive UI across desktop & mobile",
+      "Close design-to-engineering handoff & collaboration",
     ],
-    icon: Users,
+    icon: Layout,
   },
   {
     number: "02",
-    title: "Technical Operations & Data Rigor",
-    role: "PROJECT OPERATIONS & AUDITING",
+    title: "Product Requirements & Bilingual UX",
+    role: "System Analysis & EN/ID Copy",
     description:
-      "Bringing systematic tracking, anomaly detection, data integrity validation, and async status reporting to complex institutional initiatives.",
+      "Aligning cross-border product, frontend, and backend teams with field-level specifications, rule-based validation logic, acceptance criteria, and bilingual UI copy.",
     highlights: [
-      "National-scale program monitoring & reporting",
-      "Data auditing, verification & error discrepancy handling",
-      "Cross-functional stakeholder synchronization",
-      "Async-first documentation and status reporting",
+      "Bilingual (EN/ID) UX copywriting & 200+ glossary terms",
+      "Field-level specs, validation rules & acceptance criteria",
+      "Cross-border team leadership & 8-week roadmap delivery",
+      "Dataset synchronization & pre-deployment QA verification",
     ],
-    icon: Activity,
+    icon: FileText,
   },
   {
     number: "03",
-    title: "UI/UX Design Systems & Frontend",
-    role: "PRODUCT DESIGN & WEB DEV",
+    title: "Frontend Engineering & Operations",
+    role: "Web Dev, QA & Community",
     description:
-      "Designing accessible, human-centric design systems in Figma and engineering responsive web interfaces using Next.js, React, TypeScript, and modern styling.",
+      "Implementing responsive web interfaces with React, Next.js, TypeScript, Tailwind CSS, and Laravel — backed by experience in program monitoring, data verification, and Web3 DevRel.",
     highlights: [
-      "Figma design systems & clickable prototypes",
-      "Production-ready Next.js / React architectures",
-      "User research, UX workflows & accessibility (a11y)",
-      "Translating complex logic into intuitive interfaces",
+      "Responsive React, Next.js, TypeScript & Tailwind CSS UIs",
+      "Backend & DB integration (Laravel, Node.js, Prisma, PostgreSQL)",
+      "National program monitoring, data verification & reporting",
+      "Web3 developer outreach, hackathons & community support",
     ],
-    icon: Laptop,
-  },
-];
-
-const remoteAttributes = [
-  {
-    title: "Async-First Precision",
-    desc: "Comprehensive documentation, issue tracking, and reliable status updates across timezones.",
-  },
-  {
-    title: "Cross-Functional Agility",
-    desc: "Equally effective communicating with engineers, leadership, and community members.",
-  },
-  {
-    title: "Autonomous Execution",
-    desc: "Proactive problem solving, high discipline, and project ownership from start to finish.",
-  },
-  {
-    title: "Modern Tech Native",
-    desc: "Daily proficiency with Figma, GitHub, Notion, Slack, Jira, Discord, and Web frameworks.",
+    icon: Code2,
   },
 ];
 
 export default function About() {
   return (
-    <section id="about" className="relative py-20 sm:py-28 md:py-36 text-white overflow-hidden">
-      <div className="relative z-10 mx-auto max-w-[1500px] px-4 sm:px-8 md:px-12">
-        
-        {/* HUD SECTION HEADER */}
-        <div className="mb-10 sm:mb-14 flex items-center justify-between pb-4 sm:pb-6 border-b border-white/15">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="flex items-center gap-2.5 sm:gap-3 font-mono-code text-[11px] sm:text-xs font-bold tracking-wider text-[#fda4af]"
-          >
-            <span className="h-2 w-2 rounded-full bg-[#fb7185] shadow-[0_0_8px_rgba(251,113,133,0.8)]" />
-            <span>[ 01 // PROFILE & PHILOSOPHY ]</span>
-          </motion.div>
+    <section
+      id="about"
+      className="w-full bg-[#fffbfd] text-[#2b1810] border-b border-[#2b1810]/10"
+    >
+      {/* SECTION BAR */}
+      <div className="w-full flex items-center justify-between px-5 sm:px-8 lg:px-14 py-4 border-b border-[#2b1810]/10 text-xs">
+        <span className="font-mono-code font-semibold uppercase tracking-widest text-[#e11d48]">
+          01 — About
+        </span>
+        <span className="hidden sm:inline text-[#2b1810]/50">
+          Profile, Education &amp; Core Pillars
+        </span>
+      </div>
 
-          <span className="hidden sm:inline text-xs font-mono-code tracking-wider text-white/60 font-medium">
-            SYSTEM // CORE CAPABILITY
-          </span>
+      {/* INTRO SPLIT */}
+      <div className="w-full grid grid-cols-1 lg:grid-cols-12 border-b border-[#2b1810]/10 lg:divide-x divide-[#2b1810]/10">
+        <div className="lg:col-span-7 px-5 sm:px-8 lg:px-14 py-14 sm:py-20">
+          <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.5rem] font-bold leading-[1.06] tracking-[-0.03em] text-[#2b1810]">
+            Where <span className="text-[#e11d48] italic">user empathy</span>,
+            product clarity, and frontend craft meet.
+          </h2>
         </div>
 
-        {/* MAIN STATEMENT */}
-        <div className="grid gap-8 sm:gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-end mb-14 sm:mb-20">
-          <div>
-            <motion.p
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-[11px] sm:text-xs font-mono-code uppercase tracking-widest text-[#fda4af] font-bold mb-2.5 sm:mb-3"
-            >
-              // Interdisciplinary Approach
-            </motion.p>
-
-            <motion.h2
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="font-display text-3xl sm:text-5xl lg:text-7xl font-bold leading-[1.05] tracking-tight text-white"
-            >
-              Thriving where{" "}
-              <span className="text-[#fda4af] italic">technology</span>
-              , people, and thoughtful execution intersect.
-            </motion.h2>
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.15 }}
-            className="space-y-3 sm:space-y-4 text-xs sm:text-base leading-relaxed text-white/85 font-normal"
-          >
-            <p>
-              Informatics Engineering background at Politeknik Negeri Jakarta with proven hands-on execution across developer relations, government-level operations, data verification, and UI/UX product systems.
-            </p>
-            <p>
-              Whether bridging developer hubs, auditing cross-regional operational pipelines, or architecting modern web apps, I prioritize high clarity, reliability, and human empathy in every distributed team.
-            </p>
-          </motion.div>
+        <div className="lg:col-span-5 px-5 sm:px-8 lg:px-14 py-10 sm:py-16 lg:py-20 flex flex-col justify-end space-y-4 text-sm sm:text-base leading-relaxed text-[#3a221c]/80 border-t lg:border-t-0 border-[#2b1810]/10">
+          <p>
+            Informatics Engineering student at Politeknik Negeri Jakarta with a strong focus on UI/UX design, product requirements, and frontend development. Experienced in translating user needs into intuitive digital interfaces through user personas, user flows, wireframing, and bilingual (EN/ID) UI copy alignment.
+          </p>
+          <p>
+            Equipped with technical proficiency in Figma, React, Next.js, TypeScript, Tailwind CSS, and Laravel — enabling effective collaboration with engineering teams across cross-border and national initiatives.
+          </p>
         </div>
+      </div>
 
-        {/* REMOTE WORK PROTOCOLS BAR */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.15 }}
-          className="rounded-3xl bg-black/25 border border-white/20 p-5 sm:p-8 backdrop-blur-2xl shadow-[0_15px_45px_rgba(0,0,0,0.3)] mb-14 sm:mb-20"
-        >
-          <div className="flex items-center gap-2 mb-4 sm:mb-6">
-            <Sparkles className="h-4 w-4 text-[#fb7185] shrink-0" />
-            <span className="text-[11px] sm:text-xs font-mono-code uppercase tracking-wider text-white font-bold">
-              OPERATIONAL PROTOCOLS FOR DISTRIBUTED & REMOTE TEAMS
-            </span>
-          </div>
+      {/* CREDENTIALS — 4-COL HAIRLINE STRIP */}
+      <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-b border-[#2b1810]/10 divide-y sm:divide-y-0 lg:divide-x divide-[#2b1810]/10">
+        {credentials.map((cred, idx) => {
+          const Icon = cred.icon;
+          return (
+            <div
+              key={cred.title}
+              className={`px-5 sm:px-8 lg:px-10 py-8 sm:py-10 transition-colors duration-150 hover:bg-[#fdf2f6] ${
+                idx >= 2 ? "sm:border-t lg:border-t-0 border-[#2b1810]/10" : ""
+              } ${idx % 2 === 1 ? "sm:border-l lg:border-l-0 border-[#2b1810]/10" : ""}`}
+            >
+              <Icon className="h-4 w-4 text-[#e11d48] mb-4" />
+              <h3 className="font-display text-lg font-bold text-[#2b1810]">
+                {cred.title}
+              </h3>
+              <p className="mt-1 font-mono-code text-[11px] text-[#e11d48]">
+                {cred.subtitle}
+              </p>
+              <p className="mt-3 text-xs sm:text-sm leading-relaxed text-[#3a221c]/75">
+                {cred.desc}
+              </p>
+            </div>
+          );
+        })}
+      </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6">
-            {remoteAttributes.map((attr) => (
-              <div key={attr.title} className="flex flex-col gap-1.5 p-3.5 sm:p-4 rounded-2xl bg-white/10 border border-white/15">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
-                  <h4 className="text-xs sm:text-sm font-bold text-white">{attr.title}</h4>
+      {/* CORE PILLARS — 3-COL HAIRLINE STRIP */}
+      <div className="w-full grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#2b1810]/10">
+        {pillars.map((pillar) => {
+          const Icon = pillar.icon;
+          return (
+            <article
+              key={pillar.number}
+              className="px-5 sm:px-8 lg:px-12 py-12 sm:py-14 flex flex-col justify-between transition-colors duration-150 hover:bg-[#fdf2f6]/60"
+            >
+              <div>
+                <div className="flex items-center justify-between mb-6">
+                  <span className="font-mono-code text-xs font-semibold text-[#e11d48]">
+                    {pillar.number}
+                  </span>
+                  <Icon className="h-4 w-4 text-[#2b1810]/50" />
                 </div>
-                <p className="text-[11px] sm:text-xs text-white/75 leading-relaxed pl-6 font-normal">
-                  {attr.desc}
+
+                <p className="text-xs font-medium text-[#e11d48]">
+                  {pillar.role}
+                </p>
+                <h4 className="font-display text-2xl font-bold text-[#2b1810] mt-1.5 leading-snug">
+                  {pillar.title}
+                </h4>
+                <p className="mt-3 text-sm leading-relaxed text-[#3a221c]/75">
+                  {pillar.description}
                 </p>
               </div>
-            ))}
-          </div>
-        </motion.div>
 
-        {/* THREE CORE PILLARS */}
-        <div>
-          <div className="mb-6 sm:mb-8">
-            <span className="text-[11px] sm:text-xs font-mono-code tracking-wider text-[#fda4af] font-bold uppercase">
-              // PILLARS OF COMPETENCY
-            </span>
-            <h3 className="font-display text-2xl sm:text-4xl font-bold mt-1 sm:mt-2 text-white">
-              What I bring to your team
-            </h3>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-8">
-            {pillars.map((pillar, idx) => {
-              const Icon = pillar.icon;
-              return (
-                <motion.article
-                  key={pillar.number}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: idx * 0.12 }}
-                  whileHover={{ y: -4 }}
-                  className="group relative rounded-3xl bg-black/25 backdrop-blur-2xl border border-white/20 p-5 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:border-[#fb7185]/60 hover:bg-black/35 hover:shadow-[0_0_40px_rgba(251,113,133,0.25)]"
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-4 sm:mb-6">
-                      <span className="font-mono-code text-[11px] sm:text-xs font-bold text-[#fda4af] bg-[#fb7185]/20 border border-[#fb7185]/30 px-3 sm:px-3.5 py-1 rounded-full">
-                        {pillar.number}
-                      </span>
-                      <div className="p-2 sm:p-2.5 rounded-2xl bg-white/10 border border-white/15 text-white group-hover:bg-[#fb7185] group-hover:text-[#25120f] transition-colors">
-                        <Icon className="h-4 sm:h-5 w-4 sm:w-5" />
-                      </div>
-                    </div>
-
-                    <p className="text-[10px] sm:text-[11px] font-mono-code tracking-wider text-[#fda4af] uppercase font-bold">
-                      {pillar.role}
-                    </p>
-                    <h4 className="font-display text-xl sm:text-2xl mt-1 text-white font-bold leading-tight">
-                      {pillar.title}
-                    </h4>
-
-                    <p className="mt-3 sm:mt-4 text-xs sm:text-sm text-white/80 leading-relaxed font-normal">
-                      {pillar.description}
-                    </p>
-                  </div>
-
-                  {/* HIGHLIGHTS */}
-                  <div className="mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-white/15">
-                    <p className="text-[10px] sm:text-[11px] font-mono-code uppercase tracking-wider text-white/70 font-bold mb-2.5 sm:mb-3">
-                      KEY DELIVERABLES
-                    </p>
-                    <ul className="space-y-1.5 sm:space-y-2">
-                      {pillar.highlights.map((item) => (
-                        <li key={item} className="flex items-start gap-2 text-[11px] sm:text-xs text-white/90 font-medium leading-relaxed">
-                          <span className="h-1.5 w-1.5 rounded-full bg-[#fb7185] mt-1.5 shrink-0 shadow-[0_0_6px_rgba(251,113,133,0.8)]" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </motion.article>
-              );
-            })}
-          </div>
-        </div>
-
+              <ul className="mt-8 pt-6 border-t border-[#2b1810]/10 space-y-2">
+                {pillar.highlights.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-xs sm:text-sm text-[#2b1810]/80 leading-relaxed"
+                  >
+                    <span className="h-1.5 w-1.5 bg-[#e11d48] mt-2 shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          );
+        })}
       </div>
     </section>
   );

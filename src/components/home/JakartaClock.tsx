@@ -29,7 +29,7 @@ export default function JakartaClock() {
   if (!time) return null;
 
   return (
-    <span className="font-mono-code text-xs text-[#fda4af] tabular-nums">
+    <span className="font-mono-code text-xs text-zinc-500 tabular-nums">
       {time} WIB
     </span>
   );

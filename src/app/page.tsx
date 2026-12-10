@@ -11,14 +11,14 @@ import Footer from "@/components/layout/Footer";
 
 export default function Home() {
   return (
-    <div className="min-h-screen w-full flex flex-col bg-[#1e110e] text-[#fffbfd] overflow-x-hidden">
+    <div className="min-h-screen w-full flex flex-col bg-white text-zinc-950 overflow-x-hidden">
       <Navbar />
       <main className="flex-1 w-full">
         <Hero />
         <About />
         <Experience />
-        <WhatIDo />
         <Projects />
+        <WhatIDo />
         <TechStack />
         <BeyondCode />
         <Contact />

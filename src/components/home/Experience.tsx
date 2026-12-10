@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MapPin, Plus, Minus, ArrowRight } from "lucide-react";
+import { MapPin, ChevronDown, ChevronUp } from "lucide-react";
 
 interface ExperienceItem {
   id: string;
@@ -9,7 +9,6 @@ interface ExperienceItem {
   period: string;
   company: string;
   role: string;
-  type: string;
   location: string;
   summary: string;
   points: string[];
@@ -23,10 +22,9 @@ const experiences: ExperienceItem[] = [
     period: "Nov 2026 – Jan 2027",
     company: "Houpu International",
     role: "Team Lead & Product Requirements Intern",
-    type: "Cross-Border Internship",
     location: "Nanning, China (Cross-Border China–Indonesia Project)",
     summary:
-      "Led Team 3 (3-person cross-border team) across an 8-week schedule to build the bilingual (EN/ID) Employment Star International job-seeker web platform.",
+      "Led Team 3 across an 8-week schedule to build the bilingual (EN/ID) Employment Star International job-seeker platform.",
     points: [
       "Led a 3-person cross-border team (Team 3) across an 8-week delivery schedule to build the bilingual (English/Indonesian) Employment Star International (Job-Seeker Edition) web platform.",
       "Authored 2 user personas, 5 end-to-end user scenarios, and detailed user flows covering 4 core modules: Job Search, an 11-Section Resume Builder, Job Applications, and Career Classes.",
@@ -37,10 +35,9 @@ const experiences: ExperienceItem[] = [
       "Team Leadership",
       "Product Requirements",
       "System Analysis",
-      "Bilingual UI Glossary (EN/ID)",
+      "Bilingual UI Glossary",
       "Rule-Based Validation",
-      "Acceptance Criteria",
-      "Frontend UI & QA",
+      "QA Verification",
     ],
   },
   {
@@ -49,10 +46,9 @@ const experiences: ExperienceItem[] = [
     period: "July 2026 – Sept 2026",
     company: "Ministry of Primary and Secondary Education, Indonesia",
     role: "Monitoring Staff — School Revitalization Program",
-    type: "Operations & Monitoring",
     location: "Jakarta, Indonesia",
     summary:
-      "Monitored facilitator performance, daily reports, and school-level documentation across the School Revitalization Program using spreadsheet-based tracking systems.",
+      "Monitored facilitator performance, daily reports, and school-level documentation using structured spreadsheet tracking systems.",
     points: [
       "Monitored facilitator performance, daily reports, and school-level documentation across the School Revitalization Program using spreadsheet-based tracking systems.",
       "Identified data anomalies, incomplete submissions, and operational gaps across participating schools.",
@@ -63,7 +59,6 @@ const experiences: ExperienceItem[] = [
       "Spreadsheet Tracking",
       "Anomaly Detection",
       "Monitoring Analysis",
-      "Team Coordination",
     ],
   },
   {
@@ -72,10 +67,9 @@ const experiences: ExperienceItem[] = [
     period: "Sept 2025 – June 2026",
     company: "Ministry of Primary and Secondary Education, Indonesia",
     role: "Data Verificator — Digitalization of Elementary Schools Program",
-    type: "Data Verification & QA",
     location: "Jakarta, Indonesia",
     summary:
-      "Verified and validated school-level submissions to ensure accuracy, completeness, and consistency with established program requirements.",
+      "Verified and validated school-level submissions to ensure accuracy, completeness, and consistency with program requirements.",
     points: [
       "Verified and validated school-level submissions to ensure accuracy, completeness, and consistency with established program requirements.",
       "Identified discrepancies requiring follow-up and coordinated with relevant stakeholders.",
@@ -84,7 +78,6 @@ const experiences: ExperienceItem[] = [
     skills: [
       "Data Verification",
       "Compliance Validation",
-      "Discrepancy Follow-Up",
       "Stakeholder Coordination",
       "Operational Reporting",
     ],
@@ -95,10 +88,9 @@ const experiences: ExperienceItem[] = [
     period: "June 2025 – Aug 2025",
     company: "ICP Hub Indonesia",
     role: "Developer Relations Assistant",
-    type: "DevRel & Community",
     location: "Jakarta, Indonesia (Remote)",
     summary:
-      "Conducted university and developer outreach for Web3 hackathon initiatives and managed community communication across Telegram and Discord.",
+      "Conducted university and developer outreach for Web3 hackathon initiatives and managed Telegram & Discord communities.",
     points: [
       "Conducted university and developer outreach for Web3 hackathon initiatives and developer-focused programs, managing community communication across Telegram and Discord.",
       "Assisted with event coordination, participant management, external stakeholder communication, and program documentation.",
@@ -108,7 +100,6 @@ const experiences: ExperienceItem[] = [
       "Web3 Hackathons",
       "University Outreach",
       "Telegram & Discord",
-      "Event Coordination",
     ],
   },
 ];
@@ -116,186 +107,134 @@ const experiences: ExperienceItem[] = [
 export default function Experience() {
   const [expandedIds, setExpandedIds] = useState<string[]>(["houpu-international"]);
 
-  const toggleRow = (id: string) => {
+  const toggleItem = (id: string) => {
     setExpandedIds((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
     );
   };
 
-  const allExpanded = expandedIds.length === experiences.length;
-
   return (
-    <section
-      id="experience"
-      className="w-full bg-[#1e110e] text-white border-b border-white/10"
-    >
-      {/* SECTION BAR */}
-      <div className="w-full flex flex-wrap items-center justify-between gap-3 px-5 sm:px-8 lg:px-14 py-4 border-b border-white/10 text-xs">
-        <span className="font-mono-code font-semibold uppercase tracking-widest text-[#fda4af]">
-          02 — Work &amp; Internship Experience
-        </span>
+    <section id="experience" className="w-full bg-white py-20 sm:py-28">
+      <div className="max-w-5xl mx-auto px-6 sm:px-8">
+        {/* HEADER */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-10 border-b border-zinc-200/80">
+          <div>
+            <p className="font-mono-code text-xs font-medium uppercase tracking-widest text-indigo-600 mb-3">
+              02 · Experience
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-zinc-950">
+              Work &amp; Internship History
+            </h2>
+          </div>
 
-        <button
-          type="button"
-          onClick={() =>
-            setExpandedIds(allExpanded ? [] : experiences.map((e) => e.id))
-          }
-          className="inline-flex items-center gap-1.5 font-mono-code text-xs text-white/75 hover:text-[#fda4af] transition-colors cursor-pointer"
-        >
-          {allExpanded ? (
-            <>
-              <Minus className="h-3.5 w-3.5 text-[#fb7185]" />
-              <span>Collapse All</span>
-            </>
-          ) : (
-            <>
-              <Plus className="h-3.5 w-3.5 text-[#fb7185]" />
-              <span>Expand All</span>
-            </>
-          )}
-        </button>
-      </div>
-
-      {/* HEADER SPLIT */}
-      <div className="w-full grid grid-cols-1 lg:grid-cols-12 border-b border-white/10 lg:divide-x divide-white/10">
-        <div className="lg:col-span-7 px-5 sm:px-8 lg:px-14 py-14 sm:py-20">
-          <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.5rem] font-bold leading-[1.06] tracking-[-0.03em] text-white">
-            Proven track record of{" "}
-            <span className="text-[#fda4af] italic">execution &amp; impact.</span>
-          </h2>
+          <button
+            type="button"
+            onClick={() =>
+              setExpandedIds(
+                expandedIds.length === experiences.length
+                  ? []
+                  : experiences.map((e) => e.id)
+              )
+            }
+            className="self-start sm:self-auto text-xs font-medium text-zinc-500 hover:text-indigo-600 transition-colors cursor-pointer"
+          >
+            {expandedIds.length === experiences.length ? "Collapse all" : "Expand all"}
+          </button>
         </div>
 
-        <div className="lg:col-span-5 px-5 sm:px-8 lg:px-14 py-8 sm:py-14 lg:py-20 flex flex-col justify-end border-t lg:border-t-0 border-white/10">
-          <p className="text-sm sm:text-base leading-relaxed text-white/70">
-            Hands-on leadership across an international China–Indonesia internship at Houpu International, national education programs at Kemendikdasmen, and Web3 developer ecosystems.
-          </p>
-        </div>
-      </div>
-
-      {/* EDGE-TO-EDGE LEDGER */}
-      <div className="w-full divide-y divide-white/10">
-        {experiences.map((exp, index) => {
-          const isExpanded = expandedIds.includes(exp.id);
-          return (
-            <div
-              key={exp.id}
-              className={`relative w-full transition-colors duration-150 ${
-                isExpanded ? "bg-white/[0.03]" : "hover:bg-white/[0.02]"
-              }`}
-            >
-              <div
-                className={`absolute left-0 top-0 bottom-0 w-[3px] transition-colors duration-150 ${
-                  isExpanded ? "bg-[#fb7185]" : "bg-transparent"
-                }`}
-              />
-
-              <button
-                type="button"
-                onClick={() => toggleRow(exp.id)}
-                aria-expanded={isExpanded}
-                className="w-full text-left px-5 sm:px-8 lg:px-14 py-7 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start lg:items-center cursor-pointer"
-              >
-                {/* PERIOD */}
-                <div className="lg:col-span-3 flex flex-row lg:flex-col items-baseline lg:items-start justify-between gap-1">
-                  <span className="font-mono-code text-xs font-semibold text-[#fda4af]">
-                    0{index + 1} · {exp.year}
-                  </span>
-                  <span className="font-mono-code text-[11px] text-white/50">
-                    {exp.period}
-                  </span>
-                </div>
-
-                {/* ROLE & COMPANY */}
-                <div className="lg:col-span-6">
-                  <h3 className="font-display text-xl sm:text-2xl font-bold text-white leading-snug">
-                    {exp.role}
-                  </h3>
-                  <p className="mt-1 text-sm font-medium text-[#fda4af]/90">
-                    {exp.company}
-                  </p>
-                  {!isExpanded && (
-                    <p className="mt-2 text-xs sm:text-sm text-white/60 line-clamp-2">
-                      {exp.summary}
+        {/* EDITORIAL TIMELINE ROWS */}
+        <div className="divide-y divide-zinc-200/80">
+          {experiences.map((exp, idx) => {
+            const isExpanded = expandedIds.includes(exp.id);
+            return (
+              <div key={exp.id} className="py-8 sm:py-10">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8">
+                  {/* LEFT DATE & LOCATION */}
+                  <div className="md:col-span-4">
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono-code text-xs font-medium text-zinc-900">
+                        {exp.year}
+                      </span>
+                      {idx === 0 && (
+                        <span className="rounded-full bg-indigo-50 text-indigo-700 px-2 py-0.5 text-[10px] font-medium">
+                          Latest
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-1 font-mono-code text-[11px] text-zinc-400">
+                      {exp.period}
                     </p>
-                  )}
-                </div>
-
-                {/* LOCATION & TOGGLE */}
-                <div className="lg:col-span-3 flex items-center justify-between lg:justify-end gap-4 pt-2 lg:pt-0 border-t lg:border-t-0 border-white/10">
-                  <div className="lg:text-right">
-                    <span className="block text-xs font-medium text-white/80">
-                      {exp.type}
-                    </span>
-                    <span className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-white/50">
-                      <MapPin className="h-3 w-3 text-[#fb7185] shrink-0" />
-                      <span className="truncate max-w-[220px]">{exp.location}</span>
-                    </span>
+                    <p className="mt-2 inline-flex items-start gap-1.5 text-xs text-zinc-500">
+                      <MapPin className="h-3.5 w-3.5 text-zinc-400 mt-0.5 shrink-0" />
+                      <span>{exp.location}</span>
+                    </p>
                   </div>
 
-                  <span
-                    className={`h-8 w-8 shrink-0 flex items-center justify-center border transition-colors ${
-                      isExpanded
-                        ? "bg-[#fb7185] border-[#fb7185] text-[#1e110e]"
-                        : "border-white/20 text-white"
-                    }`}
-                  >
-                    {isExpanded ? (
-                      <Minus className="h-3.5 w-3.5" />
-                    ) : (
-                      <Plus className="h-3.5 w-3.5" />
-                    )}
-                  </span>
-                </div>
-              </button>
-
-              {isExpanded && (
-                <div className="w-full grid grid-cols-1 lg:grid-cols-12 border-t border-white/10 lg:divide-x divide-white/10 bg-black/15">
-                  <div className="lg:col-span-8 px-5 sm:px-8 lg:px-14 py-7 sm:py-9">
-                    <ul className="divide-y divide-white/10 border-y border-white/10">
-                      {exp.points.map((point) => (
-                        <li
-                          key={point}
-                          className="py-3.5 flex items-start gap-3 text-xs sm:text-sm text-white/85 leading-relaxed"
-                        >
-                          <ArrowRight className="h-4 w-4 text-[#fb7185] mt-0.5 shrink-0" />
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="lg:col-span-4 px-5 sm:px-8 lg:px-10 py-7 sm:py-9 flex flex-col justify-between gap-6 border-t lg:border-t-0 border-white/10">
-                    <div>
-                      <span className="font-mono-code text-[11px] uppercase tracking-widest text-white/50 block mb-3">
-                        Core Focus
-                      </span>
-                      <div className="flex flex-wrap gap-x-4 gap-y-2">
-                        {exp.skills.map((skill) => (
-                          <span
-                            key={skill}
-                            className="text-xs text-white/85 border-b border-[#fb7185]/40 pb-0.5"
-                          >
-                            {skill}
-                          </span>
-                        ))}
+                  {/* RIGHT ROLE & DETAILS */}
+                  <div className="md:col-span-8">
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <h3 className="font-display text-lg sm:text-xl font-bold text-zinc-950 leading-snug">
+                          {exp.role}
+                        </h3>
+                        <p className="mt-1 text-sm font-medium text-indigo-600">
+                          {exp.company}
+                        </p>
                       </div>
+
+                      <button
+                        type="button"
+                        onClick={() => toggleItem(exp.id)}
+                        aria-expanded={isExpanded}
+                        className="shrink-0 inline-flex items-center gap-1 rounded-full border border-zinc-200 px-3 py-1.5 text-xs font-medium text-zinc-600 hover:border-zinc-400 hover:text-zinc-950 transition-colors cursor-pointer"
+                      >
+                        <span>{isExpanded ? "Hide" : "Details"}</span>
+                        {isExpanded ? (
+                          <ChevronUp className="h-3.5 w-3.5" />
+                        ) : (
+                          <ChevronDown className="h-3.5 w-3.5" />
+                        )}
+                      </button>
                     </div>
 
-                    <div className="pt-4 border-t border-white/10">
-                      <span className="font-mono-code text-[10px] uppercase tracking-widest text-white/45 block">
-                        Location
-                      </span>
-                      <p className="mt-1 text-xs font-medium text-white flex items-center gap-1.5">
-                        <MapPin className="h-3.5 w-3.5 text-[#fb7185] shrink-0" />
-                        <span>{exp.location}</span>
+                    {!isExpanded && (
+                      <p className="mt-3 text-sm text-zinc-600 leading-relaxed">
+                        {exp.summary}
                       </p>
-                    </div>
+                    )}
+
+                    {isExpanded && (
+                      <div className="mt-4 space-y-5">
+                        <ul className="space-y-2.5">
+                          {exp.points.map((point) => (
+                            <li
+                              key={point}
+                              className="flex items-start gap-3 text-sm text-zinc-600 leading-[1.7]"
+                            >
+                              <span className="h-1.5 w-1.5 rounded-full bg-indigo-500 mt-2.5 shrink-0" />
+                              <span>{point}</span>
+                            </li>
+                          ))}
+                        </ul>
+
+                        <div className="flex flex-wrap gap-1.5 pt-1">
+                          {exp.skills.map((skill) => (
+                            <span
+                              key={skill}
+                              className="rounded-full bg-zinc-100 px-3 py-1 text-xs font-medium text-zinc-700"
+                            >
+                              {skill}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
-              )}
-            </div>
-          );
-        })}
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
